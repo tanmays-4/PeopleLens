@@ -1,0 +1,2548 @@
+{
+  "data": {
+    "generated_at": "2026-12-29T03:20:35+00:00",
+    "quality": {
+      "bronze": {
+        "rows": 674207,
+        "columns": 96
+      },
+      "silver": {
+        "rows": 674207,
+        "duplicate_rows_excluding_id": 246,
+        "weight_min": 0.6671,
+        "weight_max": 14.0851,
+        "weight_sum": 1687680.2,
+        "target_missing_share": 0.0622,
+        "max_missing_column": "sex",
+        "max_missing_share": 0.2198
+      },
+      "gold_rows": {
+        "agency_engagement": 36,
+        "agency_intent": 36,
+        "unit_summary": 163,
+        "segment_summary": 1194,
+        "item_scores": 2812,
+        "driver_scores": 2812,
+        "item_dictionary": 76
+      }
+    },
+    "eei_check": {
+      "scores": {
+        "eei": {
+          "ours_weighted": 72.972,
+          "ours_unweighted": 74.401,
+          "opm_published": 73,
+          "diff_weighted_minus_published": -0.028,
+          "rounds_to_published": true
+        },
+        "leaders_lead": {
+          "ours_weighted": 62.699,
+          "ours_unweighted": 64.51,
+          "opm_published": 63,
+          "diff_weighted_minus_published": -0.301,
+          "rounds_to_published": true
+        },
+        "supervisors": {
+          "ours_weighted": 81.288,
+          "ours_unweighted": 82.638,
+          "opm_published": 81,
+          "diff_weighted_minus_published": 0.288,
+          "rounds_to_published": true
+        },
+        "intrinsic_work_experience": {
+          "ours_weighted": 74.929,
+          "ours_unweighted": 76.055,
+          "opm_published": 75,
+          "diff_weighted_minus_published": -0.071,
+          "rounds_to_published": true
+        }
+      },
+      "n_respondents": 674207,
+      "opm_published_respondents": 674207,
+      "max_abs_diff": 0.301,
+      "tolerance": 1.0,
+      "source": "OPM, 2024 FEVS Governmentwide Management Report, 'Employee Engagement Index Score Comparisons', p.6. https://www.opm.gov/fevs/reports/governmentwide-reports/governmentwide-reports/governmentwide-management-report/2024/2024-governmentwide-management-report.pdf"
+    },
+    "target_counts_unweighted": {
+      "No": 418426,
+      "Yes, to take another job within the Federal Government": 114655,
+      "Yes, other": 75213,
+      "<NA>": 41909,
+      "Yes, to take another job outside the Federal Government": 24004
+    },
+    "min_group_n": 10,
+    "leakage_scan_hits": []
+  },
+  "models": {
+    "generated_at": "2026-12-29T03:18:38+00:00",
+    "split_sizes": {
+      "train": 379378,
+      "val": 126460,
+      "test": 126460
+    },
+    "seed": 42,
+    "any_intent_to_leave": {
+      "logistic": {
+        "auc": {
+          "value": 0.79302,
+          "ci95": [
+            0.78988,
+            0.79597
+          ]
+        },
+        "pr_auc": {
+          "value": 0.71276,
+          "ci95": [
+            0.7068,
+            0.71839
+          ]
+        },
+        "brier": {
+          "value": 0.17223,
+          "ci95": [
+            0.17095,
+            0.17357
+          ]
+        },
+        "ece": {
+          "value": 0.00983,
+          "ci95": [
+            0.00779,
+            0.01308
+          ]
+        },
+        "n": 126460,
+        "calibration_table": [
+          {
+            "bin": 0,
+            "n": 12646,
+            "mean_predicted": 0.07665,
+            "observed_rate": 0.08388
+          },
+          {
+            "bin": 1,
+            "n": 12646,
+            "mean_predicted": 0.11488,
+            "observed_rate": 0.12064
+          },
+          {
+            "bin": 2,
+            "n": 12646,
+            "mean_predicted": 0.15276,
+            "observed_rate": 0.1506
+          },
+          {
+            "bin": 3,
+            "n": 12646,
+            "mean_predicted": 0.19254,
+            "observed_rate": 0.18336
+          },
+          {
+            "bin": 4,
+            "n": 12646,
+            "mean_predicted": 0.23772,
+            "observed_rate": 0.22844
+          },
+          {
+            "bin": 5,
+            "n": 12646,
+            "mean_predicted": 0.29333,
+            "observed_rate": 0.27674
+          },
+          {
+            "bin": 6,
+            "n": 12646,
+            "mean_predicted": 0.36646,
+            "observed_rate": 0.36493
+          },
+          {
+            "bin": 7,
+            "n": 12646,
+            "mean_predicted": 0.47403,
+            "observed_rate": 0.49122
+          },
+          {
+            "bin": 8,
+            "n": 12646,
+            "mean_predicted": 0.6356,
+            "observed_rate": 0.65514
+          },
+          {
+            "bin": 9,
+            "n": 12646,
+            "mean_predicted": 0.84797,
+            "observed_rate": 0.84108
+          }
+        ]
+      },
+      "lightgbm": {
+        "auc": {
+          "value": 0.80525,
+          "ci95": [
+            0.80219,
+            0.8082
+          ]
+        },
+        "pr_auc": {
+          "value": 0.72941,
+          "ci95": [
+            0.72365,
+            0.7348
+          ]
+        },
+        "brier": {
+          "value": 0.16768,
+          "ci95": [
+            0.16635,
+            0.1691
+          ]
+        },
+        "ece": {
+          "value": 0.00415,
+          "ci95": [
+            0.00361,
+            0.0076
+          ]
+        },
+        "n": 126460,
+        "calibration_table": [
+          {
+            "bin": 0,
+            "n": 12646,
+            "mean_predicted": 0.06663,
+            "observed_rate": 0.05485
+          },
+          {
+            "bin": 1,
+            "n": 12646,
+            "mean_predicted": 0.10654,
+            "observed_rate": 0.1025
+          },
+          {
+            "bin": 2,
+            "n": 12646,
+            "mean_predicted": 0.14506,
+            "observed_rate": 0.14862
+          },
+          {
+            "bin": 3,
+            "n": 12646,
+            "mean_predicted": 0.1845,
+            "observed_rate": 0.19452
+          },
+          {
+            "bin": 4,
+            "n": 12646,
+            "mean_predicted": 0.22951,
+            "observed_rate": 0.23228
+          },
+          {
+            "bin": 5,
+            "n": 12646,
+            "mean_predicted": 0.28797,
+            "observed_rate": 0.28842
+          },
+          {
+            "bin": 6,
+            "n": 12646,
+            "mean_predicted": 0.37279,
+            "observed_rate": 0.37587
+          },
+          {
+            "bin": 7,
+            "n": 12646,
+            "mean_predicted": 0.49144,
+            "observed_rate": 0.48822
+          },
+          {
+            "bin": 8,
+            "n": 12646,
+            "mean_predicted": 0.65395,
+            "observed_rate": 0.65614
+          },
+          {
+            "bin": 9,
+            "n": 12646,
+            "mean_predicted": 0.85556,
+            "observed_rate": 0.85867
+          }
+        ]
+      },
+      "lightgbm_minus_logistic": {
+        "auc": {
+          "value": 0.01224,
+          "ci95": [
+            0.01118,
+            0.01328
+          ]
+        },
+        "pr_auc": {
+          "value": 0.01665,
+          "ci95": [
+            0.01474,
+            0.01853
+          ]
+        },
+        "brier": {
+          "value": -0.00455,
+          "ci95": [
+            -0.00499,
+            -0.00413
+          ]
+        },
+        "ece": {
+          "value": -0.00568,
+          "ci95": [
+            -0.00845,
+            -0.00092
+          ]
+        }
+      },
+      "prevalence_pct": 36.9715,
+      "trials": [
+        {
+          "model": "logistic",
+          "C": 0.01,
+          "val_auc": 0.79272
+        },
+        {
+          "model": "logistic",
+          "C": 0.1,
+          "val_auc": 0.79274
+        },
+        {
+          "model": "logistic",
+          "C": 1.0,
+          "val_auc": 0.79275
+        },
+        {
+          "model": "lightgbm",
+          "num_leaves": 15,
+          "min_child_samples": 100,
+          "best_iter": 1015,
+          "val_auc": 0.80455
+        },
+        {
+          "model": "lightgbm",
+          "num_leaves": 15,
+          "min_child_samples": 400,
+          "best_iter": 1173,
+          "val_auc": 0.80512
+        },
+        {
+          "model": "lightgbm",
+          "num_leaves": 63,
+          "min_child_samples": 100,
+          "best_iter": 350,
+          "val_auc": 0.80471
+        },
+        {
+          "model": "lightgbm",
+          "num_leaves": 63,
+          "min_child_samples": 400,
+          "best_iter": 337,
+          "val_auc": 0.80457
+        }
+      ],
+      "verdict": "LightGBM beats logistic regression by 0.0122 AUC.",
+      "test_set_uses_logged": 1
+    },
+    "leave_government": {
+      "logistic": {
+        "auc": {
+          "value": 0.8094,
+          "ci95": [
+            0.80265,
+            0.81558
+          ]
+        },
+        "pr_auc": {
+          "value": 0.16468,
+          "ci95": [
+            0.15367,
+            0.17622
+          ]
+        },
+        "brier": {
+          "value": 0.03705,
+          "ci95": [
+            0.03591,
+            0.03819
+          ]
+        },
+        "ece": {
+          "value": 0.00308,
+          "ci95": [
+            0.00245,
+            0.00461
+          ]
+        },
+        "n": 126460,
+        "calibration_table": [
+          {
+            "bin": 0,
+            "n": 12646,
+            "mean_predicted": 0.00418,
+            "observed_rate": 0.00239
+          },
+          {
+            "bin": 1,
+            "n": 12646,
+            "mean_predicted": 0.00712,
+            "observed_rate": 0.00434
+          },
+          {
+            "bin": 2,
+            "n": 12646,
+            "mean_predicted": 0.00997,
+            "observed_rate": 0.00858
+          },
+          {
+            "bin": 3,
+            "n": 12646,
+            "mean_predicted": 0.01328,
+            "observed_rate": 0.01078
+          },
+          {
+            "bin": 4,
+            "n": 12646,
+            "mean_predicted": 0.01737,
+            "observed_rate": 0.01346
+          },
+          {
+            "bin": 5,
+            "n": 12646,
+            "mean_predicted": 0.02267,
+            "observed_rate": 0.02088
+          },
+          {
+            "bin": 6,
+            "n": 12646,
+            "mean_predicted": 0.03057,
+            "observed_rate": 0.0331
+          },
+          {
+            "bin": 7,
+            "n": 12646,
+            "mean_predicted": 0.04325,
+            "observed_rate": 0.0441
+          },
+          {
+            "bin": 8,
+            "n": 12646,
+            "mean_predicted": 0.06825,
+            "observed_rate": 0.07967
+          },
+          {
+            "bin": 9,
+            "n": 12646,
+            "mean_predicted": 0.16631,
+            "observed_rate": 0.16505
+          }
+        ]
+      },
+      "lightgbm": {
+        "auc": {
+          "value": 0.81975,
+          "ci95": [
+            0.81337,
+            0.82621
+          ]
+        },
+        "pr_auc": {
+          "value": 0.17966,
+          "ci95": [
+            0.16768,
+            0.19257
+          ]
+        },
+        "brier": {
+          "value": 0.03662,
+          "ci95": [
+            0.03548,
+            0.03774
+          ]
+        },
+        "ece": {
+          "value": 0.00185,
+          "ci95": [
+            0.00147,
+            0.00352
+          ]
+        },
+        "n": 126460,
+        "calibration_table": [
+          {
+            "bin": 0,
+            "n": 12646,
+            "mean_predicted": 0.00358,
+            "observed_rate": 0.00145
+          },
+          {
+            "bin": 1,
+            "n": 12646,
+            "mean_predicted": 0.00578,
+            "observed_rate": 0.00359
+          },
+          {
+            "bin": 2,
+            "n": 12646,
+            "mean_predicted": 0.0081,
+            "observed_rate": 0.00612
+          },
+          {
+            "bin": 3,
+            "n": 12646,
+            "mean_predicted": 0.01098,
+            "observed_rate": 0.01024
+          },
+          {
+            "bin": 4,
+            "n": 12646,
+            "mean_predicted": 0.01484,
+            "observed_rate": 0.01391
+          },
+          {
+            "bin": 5,
+            "n": 12646,
+            "mean_predicted": 0.02053,
+            "observed_rate": 0.0209
+          },
+          {
+            "bin": 6,
+            "n": 12646,
+            "mean_predicted": 0.02966,
+            "observed_rate": 0.02999
+          },
+          {
+            "bin": 7,
+            "n": 12646,
+            "mean_predicted": 0.04488,
+            "observed_rate": 0.04498
+          },
+          {
+            "bin": 8,
+            "n": 12646,
+            "mean_predicted": 0.07324,
+            "observed_rate": 0.07962
+          },
+          {
+            "bin": 9,
+            "n": 12646,
+            "mean_predicted": 0.1679,
+            "observed_rate": 0.17076
+          }
+        ]
+      },
+      "lightgbm_minus_logistic": {
+        "auc": {
+          "value": 0.01036,
+          "ci95": [
+            0.00781,
+            0.0128
+          ]
+        },
+        "pr_auc": {
+          "value": 0.01498,
+          "ci95": [
+            0.00907,
+            0.02119
+          ]
+        },
+        "brier": {
+          "value": -0.00042,
+          "ci95": [
+            -0.00056,
+            -0.00029
+          ]
+        },
+        "ece": {
+          "value": -0.00123,
+          "ci95": [
+            -0.00232,
+            1e-05
+          ]
+        }
+      },
+      "prevalence_pct": 4.14844,
+      "trials": [
+        {
+          "model": "logistic",
+          "C": 0.01,
+          "val_auc": 0.8021
+        },
+        {
+          "model": "logistic",
+          "C": 0.1,
+          "val_auc": 0.80229
+        },
+        {
+          "model": "logistic",
+          "C": 1.0,
+          "val_auc": 0.80214
+        },
+        {
+          "model": "lightgbm",
+          "num_leaves": 15,
+          "min_child_samples": 100,
+          "best_iter": 447,
+          "val_auc": 0.81205
+        },
+        {
+          "model": "lightgbm",
+          "num_leaves": 15,
+          "min_child_samples": 400,
+          "best_iter": 449,
+          "val_auc": 0.81287
+        },
+        {
+          "model": "lightgbm",
+          "num_leaves": 63,
+          "min_child_samples": 100,
+          "best_iter": 212,
+          "val_auc": 0.81141
+        },
+        {
+          "model": "lightgbm",
+          "num_leaves": 63,
+          "min_child_samples": 400,
+          "best_iter": 157,
+          "val_auc": 0.8111
+        }
+      ],
+      "verdict": "LightGBM beats logistic regression by 0.0104 AUC.",
+      "test_set_uses_logged": 2
+    }
+  },
+  "drivers": {
+    "generated_at": "2026-12-29T03:18:38+00:00",
+    "spearman_rank_corr": 0.77738,
+    "top10_overlap": 10,
+    "top20": [
+      {
+        "feature": "q70",
+        "item_text": "Considering everything, how satisfied are you with your job?",
+        "rank_shap": 1,
+        "rank_logistic": 1,
+        "mean_abs_shap": 0.4378,
+        "mean_abs_linear": 0.37428,
+        "shap_direction": -0.94634,
+        "logistic_coef": -0.47614
+      },
+      {
+        "feature": "agency_code",
+        "item_text": "agency_code",
+        "rank_shap": 2,
+        "rank_logistic": 2,
+        "mean_abs_shap": 0.24386,
+        "mean_abs_linear": 0.23361,
+        "shap_direction": null,
+        "logistic_coef": null
+      },
+      {
+        "feature": "q46",
+        "item_text": "I recommend my organization as a good place to work.",
+        "rank_shap": 3,
+        "rank_logistic": 3,
+        "mean_abs_shap": 0.19074,
+        "mean_abs_linear": 0.20484,
+        "shap_direction": -0.94864,
+        "logistic_coef": -0.264
+      },
+      {
+        "feature": "q72",
+        "item_text": "Considering everything, how satisfied are you with your organization?",
+        "rank_shap": 4,
+        "rank_logistic": 7,
+        "mean_abs_shap": 0.17254,
+        "mean_abs_linear": 0.16075,
+        "shap_direction": -0.94967,
+        "logistic_coef": -0.19566
+      },
+      {
+        "feature": "q71",
+        "item_text": "Considering everything, how satisfied are you with your pay?",
+        "rank_shap": 5,
+        "rank_logistic": 4,
+        "mean_abs_shap": 0.145,
+        "mean_abs_linear": 0.17499,
+        "shap_direction": -0.81664,
+        "logistic_coef": -0.20482
+      },
+      {
+        "feature": "q88",
+        "item_text": "I feel a strong personal attachment to my organization.",
+        "rank_shap": 6,
+        "rank_logistic": 5,
+        "mean_abs_shap": 0.14308,
+        "mean_abs_linear": 0.16559,
+        "shap_direction": -0.95769,
+        "logistic_coef": -0.19896
+      },
+      {
+        "feature": "q6",
+        "item_text": "My talents are used well in the workplace.",
+        "rank_shap": 7,
+        "rank_logistic": 6,
+        "mean_abs_shap": 0.13884,
+        "mean_abs_linear": 0.16423,
+        "shap_direction": -0.95004,
+        "logistic_coef": -0.19873
+      },
+      {
+        "feature": "federal_tenure",
+        "item_text": "federal_tenure",
+        "rank_shap": 8,
+        "rank_logistic": 8,
+        "mean_abs_shap": 0.13202,
+        "mean_abs_linear": 0.10386,
+        "shap_direction": null,
+        "logistic_coef": null
+      },
+      {
+        "feature": "military_service",
+        "item_text": "military_service",
+        "rank_shap": 9,
+        "rank_logistic": 9,
+        "mean_abs_shap": 0.09703,
+        "mean_abs_linear": 0.09933,
+        "shap_direction": null,
+        "logistic_coef": null
+      },
+      {
+        "feature": "q86",
+        "item_text": "My job inspires me.",
+        "rank_shap": 10,
+        "rank_logistic": 10,
+        "mean_abs_shap": 0.07275,
+        "mean_abs_linear": 0.08235,
+        "shap_direction": -0.9519,
+        "logistic_coef": -0.09944
+      },
+      {
+        "feature": "telework",
+        "item_text": "telework",
+        "rank_shap": 11,
+        "rank_logistic": 17,
+        "mean_abs_shap": 0.06711,
+        "mean_abs_linear": 0.05288,
+        "shap_direction": null,
+        "logistic_coef": null
+      },
+      {
+        "feature": "q63",
+        "item_text": "Senior leaders demonstrate support for Work-Life programs.",
+        "rank_shap": 12,
+        "rank_logistic": 12,
+        "mean_abs_shap": 0.05442,
+        "mean_abs_linear": 0.06898,
+        "shap_direction": -0.78994,
+        "logistic_coef": -0.08195
+      },
+      {
+        "feature": "q1",
+        "item_text": "I am given a real opportunity to improve my skills in my organization.",
+        "rank_shap": 13,
+        "rank_logistic": 18,
+        "mean_abs_shap": 0.04965,
+        "mean_abs_linear": 0.05189,
+        "shap_direction": -0.93535,
+        "logistic_coef": -0.06864
+      },
+      {
+        "feature": "disability",
+        "item_text": "disability",
+        "rank_shap": 14,
+        "rank_logistic": 19,
+        "mean_abs_shap": 0.04743,
+        "mean_abs_linear": 0.05157,
+        "shap_direction": null,
+        "logistic_coef": null
+      },
+      {
+        "feature": "q16_6",
+        "item_text": "In my work unit poor performers usually (select all that apply):",
+        "rank_shap": 15,
+        "rank_logistic": 14,
+        "mean_abs_shap": 0.04353,
+        "mean_abs_linear": 0.05582,
+        "shap_direction": -0.71394,
+        "logistic_coef": -0.06946
+      },
+      {
+        "feature": "age_group",
+        "item_text": "age_group",
+        "rank_shap": 16,
+        "rank_logistic": 13,
+        "mean_abs_shap": 0.03922,
+        "mean_abs_linear": 0.06112,
+        "shap_direction": null,
+        "logistic_coef": null
+      },
+      {
+        "feature": "race",
+        "item_text": "race",
+        "rank_shap": 17,
+        "rank_logistic": 21,
+        "mean_abs_shap": 0.03886,
+        "mean_abs_linear": 0.04402,
+        "shap_direction": null,
+        "logistic_coef": null
+      },
+      {
+        "feature": "q25",
+        "item_text": "I can influence decisions in my work unit.",
+        "rank_shap": 18,
+        "rank_logistic": 15,
+        "mean_abs_shap": 0.03536,
+        "mean_abs_linear": 0.05484,
+        "shap_direction": 0.9339,
+        "logistic_coef": 0.07153
+      },
+      {
+        "feature": "q33",
+        "item_text": "Employees in my work unit consistently look for ways to improve customer service.",
+        "rank_shap": 19,
+        "rank_logistic": 27,
+        "mean_abs_shap": 0.03186,
+        "mean_abs_linear": 0.03984,
+        "shap_direction": 0.93756,
+        "logistic_coef": 0.04561
+      },
+      {
+        "feature": "q9",
+        "item_text": "I have enough information to do my job well.",
+        "rank_shap": 20,
+        "rank_logistic": 25,
+        "mean_abs_shap": 0.03148,
+        "mean_abs_linear": 0.04147,
+        "shap_direction": 0.91132,
+        "logistic_coef": 0.05663
+      }
+    ],
+    "disagreements": [],
+    "shap_library_max_abs_diff": 0.0
+  },
+  "fairness": {
+    "generated_at": "2026-12-29T03:18:38+00:00",
+    "by_group": [
+      {
+        "model": "logistic",
+        "variable": "race",
+        "levels": [
+          {
+            "group": "Asian",
+            "n": 5967,
+            "observed_pct": 28.08892,
+            "mean_predicted_pct": 28.11955,
+            "auc": 0.78446,
+            "auc_ci95": [
+              0.76928,
+              0.80017
+            ],
+            "calibration_gap_pts": 0.03063,
+            "calibration_gap_ci95": [
+              -1.35685,
+              1.25712
+            ],
+            "ece": 0.02466
+          },
+          {
+            "group": "Black or African American",
+            "n": 16020,
+            "observed_pct": 35.17182,
+            "mean_predicted_pct": 34.80116,
+            "auc": 0.78412,
+            "auc_ci95": [
+              0.77516,
+              0.79325
+            ],
+            "calibration_gap_pts": -0.37066,
+            "calibration_gap_ci95": [
+              -1.17844,
+              0.49885
+            ],
+            "ece": 0.01507
+          },
+          {
+            "group": "Not reported",
+            "n": 20118,
+            "observed_pct": 42.95735,
+            "mean_predicted_pct": 42.84237,
+            "auc": 0.80045,
+            "auc_ci95": [
+              0.79304,
+              0.80796
+            ],
+            "calibration_gap_pts": -0.11498,
+            "calibration_gap_ci95": [
+              -0.86282,
+              0.62626
+            ],
+            "ece": 0.01559
+          },
+          {
+            "group": "Other Groups Collapsed for Privacy",
+            "n": 6790,
+            "observed_pct": 40.07115,
+            "mean_predicted_pct": 38.59116,
+            "auc": 0.78834,
+            "auc_ci95": [
+              0.77548,
+              0.80077
+            ],
+            "calibration_gap_pts": -1.47999,
+            "calibration_gap_ci95": [
+              -2.69441,
+              -0.26293
+            ],
+            "ece": 0.0148
+          },
+          {
+            "group": "White",
+            "n": 77565,
+            "observed_pct": 36.10169,
+            "mean_predicted_pct": 36.26371,
+            "auc": 0.79099,
+            "auc_ci95": [
+              0.78725,
+              0.79492
+            ],
+            "calibration_gap_pts": 0.16202,
+            "calibration_gap_ci95": [
+              -0.18396,
+              0.50112
+            ],
+            "ece": 0.01202
+          }
+        ],
+        "auc_gap_max_minus_min": 0.01633,
+        "auc_gap_ci95": [
+          0.0101,
+          0.03363
+        ]
+      },
+      {
+        "model": "logistic",
+        "variable": "hispanic",
+        "levels": [
+          {
+            "group": "No",
+            "n": 103506,
+            "observed_pct": 36.37204,
+            "mean_predicted_pct": 36.34307,
+            "auc": 0.79046,
+            "auc_ci95": [
+              0.78723,
+              0.79374
+            ],
+            "calibration_gap_pts": -0.02897,
+            "calibration_gap_ci95": [
+              -0.34847,
+              0.26519
+            ],
+            "ece": 0.01021
+          },
+          {
+            "group": "Not reported",
+            "n": 9735,
+            "observed_pct": 43.91076,
+            "mean_predicted_pct": 43.80632,
+            "auc": 0.80308,
+            "auc_ci95": [
+              0.79131,
+              0.81458
+            ],
+            "calibration_gap_pts": -0.10444,
+            "calibration_gap_ci95": [
+              -1.24333,
+              0.85714
+            ],
+            "ece": 0.01667
+          },
+          {
+            "group": "Yes",
+            "n": 13219,
+            "observed_pct": 36.42432,
+            "mean_predicted_pct": 36.2617,
+            "auc": 0.79803,
+            "auc_ci95": [
+              0.78868,
+              0.80754
+            ],
+            "calibration_gap_pts": -0.16262,
+            "calibration_gap_ci95": [
+              -0.98806,
+              0.72245
+            ],
+            "ece": 0.01626
+          }
+        ],
+        "auc_gap_max_minus_min": 0.01262,
+        "auc_gap_ci95": [
+          0.00477,
+          0.02463
+        ]
+      },
+      {
+        "model": "logistic",
+        "variable": "disability",
+        "levels": [
+          {
+            "group": "No",
+            "n": 98264,
+            "observed_pct": 34.61759,
+            "mean_predicted_pct": 34.54167,
+            "auc": 0.78573,
+            "auc_ci95": [
+              0.78237,
+              0.78939
+            ],
+            "calibration_gap_pts": -0.07591,
+            "calibration_gap_ci95": [
+              -0.38808,
+              0.23251
+            ],
+            "ece": 0.01044
+          },
+          {
+            "group": "Not reported",
+            "n": 6653,
+            "observed_pct": 43.82683,
+            "mean_predicted_pct": 43.93537,
+            "auc": 0.80741,
+            "auc_ci95": [
+              0.7943,
+              0.82111
+            ],
+            "calibration_gap_pts": 0.10855,
+            "calibration_gap_ci95": [
+              -1.18511,
+              1.24376
+            ],
+            "ece": 0.01845
+          },
+          {
+            "group": "Yes",
+            "n": 21543,
+            "observed_pct": 44.66321,
+            "mean_predicted_pct": 44.67228,
+            "auc": 0.80325,
+            "auc_ci95": [
+              0.79582,
+              0.81022
+            ],
+            "calibration_gap_pts": 0.00907,
+            "calibration_gap_ci95": [
+              -0.64509,
+              0.67722
+            ],
+            "ece": 0.00939
+          }
+        ],
+        "auc_gap_max_minus_min": 0.02168,
+        "auc_gap_ci95": [
+          0.0131,
+          0.03553
+        ]
+      },
+      {
+        "model": "logistic",
+        "variable": "age_group",
+        "levels": [
+          {
+            "group": "40 or Older",
+            "n": 88124,
+            "observed_pct": 35.60906,
+            "mean_predicted_pct": 35.57245,
+            "auc": 0.77877,
+            "auc_ci95": [
+              0.77503,
+              0.78251
+            ],
+            "calibration_gap_pts": -0.03661,
+            "calibration_gap_ci95": [
+              -0.33687,
+              0.27992
+            ],
+            "ece": 0.00923
+          },
+          {
+            "group": "Not reported",
+            "n": 8309,
+            "observed_pct": 43.70963,
+            "mean_predicted_pct": 44.16216,
+            "auc": 0.80889,
+            "auc_ci95": [
+              0.79773,
+              0.8205
+            ],
+            "calibration_gap_pts": 0.45253,
+            "calibration_gap_ci95": [
+              -0.66706,
+              1.49042
+            ],
+            "ece": 0.01871
+          },
+          {
+            "group": "Under 40",
+            "n": 30027,
+            "observed_pct": 38.86363,
+            "mean_predicted_pct": 38.64871,
+            "auc": 0.82288,
+            "auc_ci95": [
+              0.817,
+              0.82847
+            ],
+            "calibration_gap_pts": -0.21493,
+            "calibration_gap_ci95": [
+              -0.72522,
+              0.32199
+            ],
+            "ece": 0.02915
+          }
+        ],
+        "auc_gap_max_minus_min": 0.04411,
+        "auc_gap_ci95": [
+          0.03689,
+          0.05122
+        ]
+      },
+      {
+        "model": "logistic",
+        "variable": "supervisor_status",
+        "levels": [
+          {
+            "group": "Non-Supervisor/Team Leader",
+            "n": 97958,
+            "observed_pct": 37.1051,
+            "mean_predicted_pct": 37.08389,
+            "auc": 0.79692,
+            "auc_ci95": [
+              0.79321,
+              0.80036
+            ],
+            "calibration_gap_pts": -0.02121,
+            "calibration_gap_ci95": [
+              -0.32481,
+              0.28453
+            ],
+            "ece": 0.01081
+          },
+          {
+            "group": "Not reported",
+            "n": 1906,
+            "observed_pct": 43.82618,
+            "mean_predicted_pct": 43.06942,
+            "auc": 0.79549,
+            "auc_ci95": [
+              0.77177,
+              0.82025
+            ],
+            "calibration_gap_pts": -0.75677,
+            "calibration_gap_ci95": [
+              -2.9079,
+              1.28534
+            ],
+            "ece": 0.03608
+          },
+          {
+            "group": "Supervisor/Manager/Executive",
+            "n": 26596,
+            "observed_pct": 35.93338,
+            "mean_predicted_pct": 35.81743,
+            "auc": 0.77563,
+            "auc_ci95": [
+              0.76799,
+              0.78309
+            ],
+            "calibration_gap_pts": -0.11595,
+            "calibration_gap_ci95": [
+              -0.70512,
+              0.59139
+            ],
+            "ece": 0.01158
+          }
+        ],
+        "auc_gap_max_minus_min": 0.02129,
+        "auc_gap_ci95": [
+          0.01538,
+          0.04519
+        ]
+      },
+      {
+        "model": "logistic",
+        "variable": "federal_tenure",
+        "levels": [
+          {
+            "group": "Eleven to 20 years",
+            "n": 39708,
+            "observed_pct": 36.83128,
+            "mean_predicted_pct": 36.54748,
+            "auc": 0.80219,
+            "auc_ci95": [
+              0.79666,
+              0.80776
+            ],
+            "calibration_gap_pts": -0.2838,
+            "calibration_gap_ci95": [
+              -0.76437,
+              0.18084
+            ],
+            "ece": 0.01079
+          },
+          {
+            "group": "More than 20 years",
+            "n": 30143,
+            "observed_pct": 37.55506,
+            "mean_predicted_pct": 37.76752,
+            "auc": 0.71763,
+            "auc_ci95": [
+              0.71077,
+              0.72413
+            ],
+            "calibration_gap_pts": 0.21246,
+            "calibration_gap_ci95": [
+              -0.36132,
+              0.82953
+            ],
+            "ece": 0.04642
+          },
+          {
+            "group": "Not reported",
+            "n": 1571,
+            "observed_pct": 44.14232,
+            "mean_predicted_pct": 44.75916,
+            "auc": 0.80652,
+            "auc_ci95": [
+              0.78023,
+              0.83288
+            ],
+            "calibration_gap_pts": 0.61684,
+            "calibration_gap_ci95": [
+              -1.97644,
+              3.39456
+            ],
+            "ece": 0.03374
+          },
+          {
+            "group": "Ten years or fewer",
+            "n": 55038,
+            "observed_pct": 36.58352,
+            "mean_predicted_pct": 36.54849,
+            "auc": 0.82304,
+            "auc_ci95": [
+              0.81833,
+              0.8274
+            ],
+            "calibration_gap_pts": -0.03503,
+            "calibration_gap_ci95": [
+              -0.45586,
+              0.35779
+            ],
+            "ece": 0.02878
+          }
+        ],
+        "auc_gap_max_minus_min": 0.10541,
+        "auc_gap_ci95": [
+          0.09748,
+          0.1161
+        ]
+      },
+      {
+        "model": "logistic",
+        "variable": "sex",
+        "levels": [
+          {
+            "group": "Female",
+            "n": 50989,
+            "observed_pct": 33.93377,
+            "mean_predicted_pct": 33.73953,
+            "auc": 0.79224,
+            "auc_ci95": [
+              0.78775,
+              0.79686
+            ],
+            "calibration_gap_pts": -0.19425,
+            "calibration_gap_ci95": [
+              -0.57809,
+              0.25022
+            ],
+            "ece": 0.0112
+          },
+          {
+            "group": "Male",
+            "n": 53641,
+            "observed_pct": 36.77131,
+            "mean_predicted_pct": 36.90769,
+            "auc": 0.78573,
+            "auc_ci95": [
+              0.78101,
+              0.7904
+            ],
+            "calibration_gap_pts": 0.13638,
+            "calibration_gap_ci95": [
+              -0.28946,
+              0.54776
+            ],
+            "ece": 0.01105
+          },
+          {
+            "group": "Not reported",
+            "n": 21830,
+            "observed_pct": 43.22729,
+            "mean_predicted_pct": 42.94829,
+            "auc": 0.80431,
+            "auc_ci95": [
+              0.79666,
+              0.81189
+            ],
+            "calibration_gap_pts": -0.279,
+            "calibration_gap_ci95": [
+              -1.03119,
+              0.40064
+            ],
+            "ece": 0.01751
+          }
+        ],
+        "auc_gap_max_minus_min": 0.01858,
+        "auc_gap_ci95": [
+          0.01037,
+          0.0274
+        ]
+      },
+      {
+        "model": "logistic",
+        "variable": "military_service",
+        "levels": [
+          {
+            "group": "Military Service",
+            "n": 31783,
+            "observed_pct": 42.4478,
+            "mean_predicted_pct": 42.12912,
+            "auc": 0.78479,
+            "auc_ci95": [
+              0.77861,
+              0.7906
+            ],
+            "calibration_gap_pts": -0.31868,
+            "calibration_gap_ci95": [
+              -0.85441,
+              0.22154
+            ],
+            "ece": 0.0106
+          },
+          {
+            "group": "No Prior Military Service",
+            "n": 92838,
+            "observed_pct": 34.25566,
+            "mean_predicted_pct": 34.32259,
+            "auc": 0.79249,
+            "auc_ci95": [
+              0.78885,
+              0.79589
+            ],
+            "calibration_gap_pts": 0.06694,
+            "calibration_gap_ci95": [
+              -0.22448,
+              0.36445
+            ],
+            "ece": 0.01014
+          },
+          {
+            "group": "Not reported",
+            "n": 1839,
+            "observed_pct": 44.78075,
+            "mean_predicted_pct": 45.10878,
+            "auc": 0.82439,
+            "auc_ci95": [
+              0.80285,
+              0.84604
+            ],
+            "calibration_gap_pts": 0.32803,
+            "calibration_gap_ci95": [
+              -1.78556,
+              2.43884
+            ],
+            "ece": 0.03132
+          }
+        ],
+        "auc_gap_max_minus_min": 0.0396,
+        "auc_gap_ci95": [
+          0.01699,
+          0.06299
+        ]
+      },
+      {
+        "model": "lightgbm",
+        "variable": "race",
+        "levels": [
+          {
+            "group": "Asian",
+            "n": 5967,
+            "observed_pct": 28.08892,
+            "mean_predicted_pct": 28.14515,
+            "auc": 0.80166,
+            "auc_ci95": [
+              0.78719,
+              0.81617
+            ],
+            "calibration_gap_pts": 0.05623,
+            "calibration_gap_ci95": [
+              -1.32594,
+              1.31152
+            ],
+            "ece": 0.0152
+          },
+          {
+            "group": "Black or African American",
+            "n": 16020,
+            "observed_pct": 35.17182,
+            "mean_predicted_pct": 34.8564,
+            "auc": 0.79638,
+            "auc_ci95": [
+              0.7883,
+              0.80517
+            ],
+            "calibration_gap_pts": -0.31543,
+            "calibration_gap_ci95": [
+              -1.11706,
+              0.51028
+            ],
+            "ece": 0.01078
+          },
+          {
+            "group": "Not reported",
+            "n": 20118,
+            "observed_pct": 42.95735,
+            "mean_predicted_pct": 42.76996,
+            "auc": 0.8111,
+            "auc_ci95": [
+              0.80321,
+              0.81846
+            ],
+            "calibration_gap_pts": -0.18739,
+            "calibration_gap_ci95": [
+              -0.94737,
+              0.52191
+            ],
+            "ece": 0.01122
+          },
+          {
+            "group": "Other Groups Collapsed for Privacy",
+            "n": 6790,
+            "observed_pct": 40.07115,
+            "mean_predicted_pct": 38.53948,
+            "auc": 0.80165,
+            "auc_ci95": [
+              0.78899,
+              0.81439
+            ],
+            "calibration_gap_pts": -1.53167,
+            "calibration_gap_ci95": [
+              -2.71382,
+              -0.38085
+            ],
+            "ece": 0.01805
+          },
+          {
+            "group": "White",
+            "n": 77565,
+            "observed_pct": 36.10169,
+            "mean_predicted_pct": 36.20881,
+            "auc": 0.80352,
+            "auc_ci95": [
+              0.80001,
+              0.80758
+            ],
+            "calibration_gap_pts": 0.10712,
+            "calibration_gap_ci95": [
+              -0.23787,
+              0.44952
+            ],
+            "ece": 0.00321
+          }
+        ],
+        "auc_gap_max_minus_min": 0.01472,
+        "auc_gap_ci95": [
+          0.0084,
+          0.02928
+        ]
+      },
+      {
+        "model": "lightgbm",
+        "variable": "hispanic",
+        "levels": [
+          {
+            "group": "No",
+            "n": 103506,
+            "observed_pct": 36.37204,
+            "mean_predicted_pct": 36.29691,
+            "auc": 0.80342,
+            "auc_ci95": [
+              0.79996,
+              0.80659
+            ],
+            "calibration_gap_pts": -0.07513,
+            "calibration_gap_ci95": [
+              -0.39438,
+              0.21113
+            ],
+            "ece": 0.00444
+          },
+          {
+            "group": "Not reported",
+            "n": 9735,
+            "observed_pct": 43.91076,
+            "mean_predicted_pct": 43.80416,
+            "auc": 0.81306,
+            "auc_ci95": [
+              0.80101,
+              0.82416
+            ],
+            "calibration_gap_pts": -0.10659,
+            "calibration_gap_ci95": [
+              -1.21043,
+              0.88926
+            ],
+            "ece": 0.01619
+          },
+          {
+            "group": "Yes",
+            "n": 13219,
+            "observed_pct": 36.42432,
+            "mean_predicted_pct": 36.23904,
+            "auc": 0.80748,
+            "auc_ci95": [
+              0.79808,
+              0.81691
+            ],
+            "calibration_gap_pts": -0.18528,
+            "calibration_gap_ci95": [
+              -0.96803,
+              0.68714
+            ],
+            "ece": 0.01093
+          }
+        ],
+        "auc_gap_max_minus_min": 0.00964,
+        "auc_gap_ci95": [
+          0.00233,
+          0.02195
+        ]
+      },
+      {
+        "model": "lightgbm",
+        "variable": "disability",
+        "levels": [
+          {
+            "group": "No",
+            "n": 98264,
+            "observed_pct": 34.61759,
+            "mean_predicted_pct": 34.50453,
+            "auc": 0.79894,
+            "auc_ci95": [
+              0.7957,
+              0.80228
+            ],
+            "calibration_gap_pts": -0.11306,
+            "calibration_gap_ci95": [
+              -0.40269,
+              0.18753
+            ],
+            "ece": 0.00427
+          },
+          {
+            "group": "Not reported",
+            "n": 6653,
+            "observed_pct": 43.82683,
+            "mean_predicted_pct": 44.13233,
+            "auc": 0.81804,
+            "auc_ci95": [
+              0.80446,
+              0.83079
+            ],
+            "calibration_gap_pts": 0.3055,
+            "calibration_gap_ci95": [
+              -0.9803,
+              1.45072
+            ],
+            "ece": 0.01122
+          },
+          {
+            "group": "Yes",
+            "n": 21543,
+            "observed_pct": 44.66321,
+            "mean_predicted_pct": 44.55523,
+            "auc": 0.81375,
+            "auc_ci95": [
+              0.80615,
+              0.82058
+            ],
+            "calibration_gap_pts": -0.10798,
+            "calibration_gap_ci95": [
+              -0.75705,
+              0.57902
+            ],
+            "ece": 0.00526
+          }
+        ],
+        "auc_gap_max_minus_min": 0.0191,
+        "auc_gap_ci95": [
+          0.01175,
+          0.0323
+        ]
+      },
+      {
+        "model": "lightgbm",
+        "variable": "age_group",
+        "levels": [
+          {
+            "group": "40 or Older",
+            "n": 88124,
+            "observed_pct": 35.60906,
+            "mean_predicted_pct": 35.54754,
+            "auc": 0.79104,
+            "auc_ci95": [
+              0.78729,
+              0.79478
+            ],
+            "calibration_gap_pts": -0.06152,
+            "calibration_gap_ci95": [
+              -0.34566,
+              0.24721
+            ],
+            "ece": 0.00455
+          },
+          {
+            "group": "Not reported",
+            "n": 8309,
+            "observed_pct": 43.70963,
+            "mean_predicted_pct": 44.29744,
+            "auc": 0.81899,
+            "auc_ci95": [
+              0.80741,
+              0.8303
+            ],
+            "calibration_gap_pts": 0.58781,
+            "calibration_gap_ci95": [
+              -0.51249,
+              1.61747
+            ],
+            "ece": 0.0115
+          },
+          {
+            "group": "Under 40",
+            "n": 30027,
+            "observed_pct": 38.86363,
+            "mean_predicted_pct": 38.52442,
+            "auc": 0.83299,
+            "auc_ci95": [
+              0.82691,
+              0.83853
+            ],
+            "calibration_gap_pts": -0.33921,
+            "calibration_gap_ci95": [
+              -0.86549,
+              0.19958
+            ],
+            "ece": 0.00849
+          }
+        ],
+        "auc_gap_max_minus_min": 0.04195,
+        "auc_gap_ci95": [
+          0.035,
+          0.04901
+        ]
+      },
+      {
+        "model": "lightgbm",
+        "variable": "supervisor_status",
+        "levels": [
+          {
+            "group": "Non-Supervisor/Team Leader",
+            "n": 97958,
+            "observed_pct": 37.1051,
+            "mean_predicted_pct": 37.06157,
+            "auc": 0.80893,
+            "auc_ci95": [
+              0.80538,
+              0.81223
+            ],
+            "calibration_gap_pts": -0.04353,
+            "calibration_gap_ci95": [
+              -0.34306,
+              0.26399
+            ],
+            "ece": 0.00392
+          },
+          {
+            "group": "Not reported",
+            "n": 1906,
+            "observed_pct": 43.82618,
+            "mean_predicted_pct": 43.15295,
+            "auc": 0.80715,
+            "auc_ci95": [
+              0.78292,
+              0.83132
+            ],
+            "calibration_gap_pts": -0.67324,
+            "calibration_gap_ci95": [
+              -2.66357,
+              1.44265
+            ],
+            "ece": 0.01542
+          },
+          {
+            "group": "Supervisor/Manager/Executive",
+            "n": 26596,
+            "observed_pct": 35.93338,
+            "mean_predicted_pct": 35.69775,
+            "auc": 0.78852,
+            "auc_ci95": [
+              0.78138,
+              0.79569
+            ],
+            "calibration_gap_pts": -0.23564,
+            "calibration_gap_ci95": [
+              -0.82697,
+              0.4531
+            ],
+            "ece": 0.00905
+          }
+        ],
+        "auc_gap_max_minus_min": 0.0204,
+        "auc_gap_ci95": [
+          0.01404,
+          0.04282
+        ]
+      },
+      {
+        "model": "lightgbm",
+        "variable": "federal_tenure",
+        "levels": [
+          {
+            "group": "Eleven to 20 years",
+            "n": 39708,
+            "observed_pct": 36.83128,
+            "mean_predicted_pct": 36.49342,
+            "auc": 0.81267,
+            "auc_ci95": [
+              0.80715,
+              0.81758
+            ],
+            "calibration_gap_pts": -0.33786,
+            "calibration_gap_ci95": [
+              -0.82402,
+              0.12154
+            ],
+            "ece": 0.00829
+          },
+          {
+            "group": "More than 20 years",
+            "n": 30143,
+            "observed_pct": 37.55506,
+            "mean_predicted_pct": 37.69338,
+            "auc": 0.72495,
+            "auc_ci95": [
+              0.71838,
+              0.73121
+            ],
+            "calibration_gap_pts": 0.13832,
+            "calibration_gap_ci95": [
+              -0.43783,
+              0.74333
+            ],
+            "ece": 0.01304
+          },
+          {
+            "group": "Not reported",
+            "n": 1571,
+            "observed_pct": 44.14232,
+            "mean_predicted_pct": 45.11685,
+            "auc": 0.81754,
+            "auc_ci95": [
+              0.79094,
+              0.84224
+            ],
+            "calibration_gap_pts": 0.97453,
+            "calibration_gap_ci95": [
+              -1.52545,
+              3.62098
+            ],
+            "ece": 0.01429
+          },
+          {
+            "group": "Ten years or fewer",
+            "n": 55038,
+            "observed_pct": 36.58352,
+            "mean_predicted_pct": 36.52488,
+            "auc": 0.83251,
+            "auc_ci95": [
+              0.82829,
+              0.83685
+            ],
+            "calibration_gap_pts": -0.05864,
+            "calibration_gap_ci95": [
+              -0.4835,
+              0.31332
+            ],
+            "ece": 0.00635
+          }
+        ],
+        "auc_gap_max_minus_min": 0.10756,
+        "auc_gap_ci95": [
+          0.10021,
+          0.11799
+        ]
+      },
+      {
+        "model": "lightgbm",
+        "variable": "sex",
+        "levels": [
+          {
+            "group": "Female",
+            "n": 50989,
+            "observed_pct": 33.93377,
+            "mean_predicted_pct": 33.79064,
+            "auc": 0.8042,
+            "auc_ci95": [
+              0.79971,
+              0.80874
+            ],
+            "calibration_gap_pts": -0.14313,
+            "calibration_gap_ci95": [
+              -0.5382,
+              0.28059
+            ],
+            "ece": 0.00405
+          },
+          {
+            "group": "Male",
+            "n": 53641,
+            "observed_pct": 36.77131,
+            "mean_predicted_pct": 36.81445,
+            "auc": 0.799,
+            "auc_ci95": [
+              0.79447,
+              0.80389
+            ],
+            "calibration_gap_pts": 0.04314,
+            "calibration_gap_ci95": [
+              -0.39012,
+              0.45218
+            ],
+            "ece": 0.00511
+          },
+          {
+            "group": "Not reported",
+            "n": 21830,
+            "observed_pct": 43.22729,
+            "mean_predicted_pct": 42.87915,
+            "auc": 0.8153,
+            "auc_ci95": [
+              0.80834,
+              0.82273
+            ],
+            "calibration_gap_pts": -0.34813,
+            "calibration_gap_ci95": [
+              -1.07184,
+              0.34008
+            ],
+            "ece": 0.01173
+          }
+        ],
+        "auc_gap_max_minus_min": 0.0163,
+        "auc_gap_ci95": [
+          0.00829,
+          0.02504
+        ]
+      },
+      {
+        "model": "lightgbm",
+        "variable": "military_service",
+        "levels": [
+          {
+            "group": "Military Service",
+            "n": 31783,
+            "observed_pct": 42.4478,
+            "mean_predicted_pct": 42.06372,
+            "auc": 0.79522,
+            "auc_ci95": [
+              0.78906,
+              0.80104
+            ],
+            "calibration_gap_pts": -0.38408,
+            "calibration_gap_ci95": [
+              -0.88591,
+              0.1538
+            ],
+            "ece": 0.00801
+          },
+          {
+            "group": "No Prior Military Service",
+            "n": 92838,
+            "observed_pct": 34.25566,
+            "mean_predicted_pct": 34.29704,
+            "auc": 0.80611,
+            "auc_ci95": [
+              0.80261,
+              0.80934
+            ],
+            "calibration_gap_pts": 0.04138,
+            "calibration_gap_ci95": [
+              -0.25283,
+              0.33106
+            ],
+            "ece": 0.0038
+          },
+          {
+            "group": "Not reported",
+            "n": 1839,
+            "observed_pct": 44.78075,
+            "mean_predicted_pct": 44.9451,
+            "auc": 0.83376,
+            "auc_ci95": [
+              0.8133,
+              0.85499
+            ],
+            "calibration_gap_pts": 0.16435,
+            "calibration_gap_ci95": [
+              -1.92396,
+              2.26989
+            ],
+            "ece": 0.02429
+          }
+        ],
+        "auc_gap_max_minus_min": 0.03854,
+        "auc_gap_ci95": [
+          0.01733,
+          0.06196
+        ]
+      }
+    ]
+  },
+  "shared_ownership": {
+    "generated_at": "2026-12-29T03:18:38+00:00",
+    "method": "Shared-ownership analysis: do people with more autonomy, voice and coaching report less\nintent to leave, and does that hold in every group? Associations only, not causes.\n\nMethod\n- Bands (low < 3, mid 3-4, high >= 4 on the 1-5 score) were fixed in constants.py before\n  any outcome was looked at.\n- Raw gap = weighted intent rate (low) - weighted intent rate (high), in percentage points.\n- Adjusted gap = direct standardisation: compare low vs high within each cell of\n  agency x tenure x age group x supervisor status (missing = \"Not reported\"), then average\n  the within-cell gaps using the weight of everyone in the cell. Cells with no low or no high\n  scorers are dropped; `coverage` reports the share of weight kept.\n- 95% CIs: Poisson bootstrap (500 replicates) on respondents; a level1-unit cluster\n  bootstrap is reported for the headline gaps as a check.\n- Heterogeneity: for each grouping variable, a Wald test that the adjusted gap is equal in\n  all levels, using the joint bootstrap covariance; Holm correction across all tests.",
+    "adjusted_for": [
+      "agency_code",
+      "federal_tenure",
+      "age_group",
+      "supervisor_status"
+    ],
+    "n_respondents": 632298,
+    "n_boot": 500,
+    "cronbach_alpha": {
+      "autonomy": {
+        "alpha": 0.8637,
+        "n_complete": 669321,
+        "items": [
+          "Q13",
+          "Q14"
+        ]
+      },
+      "voice": {
+        "alpha": 0.8182,
+        "n_complete": 624514,
+        "items": [
+          "Q25",
+          "Q66",
+          "Q67"
+        ]
+      },
+      "coaching": {
+        "alpha": 0.911,
+        "n_complete": 630935,
+        "items": [
+          "Q48",
+          "Q50",
+          "Q55",
+          "Q56"
+        ]
+      }
+    },
+    "band_rates": [
+      {
+        "construct": "autonomy",
+        "band": "high",
+        "target": "any_intent_to_leave",
+        "n": 396415,
+        "pct": 29.53092
+      },
+      {
+        "construct": "autonomy",
+        "band": "high",
+        "target": "leave_government",
+        "n": 396415,
+        "pct": 3.05752
+      },
+      {
+        "construct": "autonomy",
+        "band": "low",
+        "target": "any_intent_to_leave",
+        "n": 95244,
+        "pct": 61.76607
+      },
+      {
+        "construct": "autonomy",
+        "band": "low",
+        "target": "leave_government",
+        "n": 95244,
+        "pct": 7.90743
+      },
+      {
+        "construct": "autonomy",
+        "band": "mid",
+        "target": "any_intent_to_leave",
+        "n": 140035,
+        "pct": 40.22706
+      },
+      {
+        "construct": "autonomy",
+        "band": "mid",
+        "target": "leave_government",
+        "n": 140035,
+        "pct": 4.47171
+      },
+      {
+        "construct": "voice",
+        "band": "high",
+        "target": "any_intent_to_leave",
+        "n": 279511,
+        "pct": 22.14309
+      },
+      {
+        "construct": "voice",
+        "band": "high",
+        "target": "leave_government",
+        "n": 279511,
+        "pct": 1.92566
+      },
+      {
+        "construct": "voice",
+        "band": "low",
+        "target": "any_intent_to_leave",
+        "n": 147873,
+        "pct": 62.15355
+      },
+      {
+        "construct": "voice",
+        "band": "low",
+        "target": "leave_government",
+        "n": 147873,
+        "pct": 8.22055
+      },
+      {
+        "construct": "voice",
+        "band": "mid",
+        "target": "any_intent_to_leave",
+        "n": 204273,
+        "pct": 37.22552
+      },
+      {
+        "construct": "voice",
+        "band": "mid",
+        "target": "leave_government",
+        "n": 204273,
+        "pct": 3.91691
+      },
+      {
+        "construct": "coaching",
+        "band": "high",
+        "target": "any_intent_to_leave",
+        "n": 451005,
+        "pct": 28.44571
+      },
+      {
+        "construct": "coaching",
+        "band": "high",
+        "target": "leave_government",
+        "n": 451005,
+        "pct": 3.0086
+      },
+      {
+        "construct": "coaching",
+        "band": "low",
+        "target": "any_intent_to_leave",
+        "n": 63892,
+        "pct": 68.37197
+      },
+      {
+        "construct": "coaching",
+        "band": "low",
+        "target": "leave_government",
+        "n": 63892,
+        "pct": 8.44519
+      },
+      {
+        "construct": "coaching",
+        "band": "mid",
+        "target": "any_intent_to_leave",
+        "n": 117124,
+        "pct": 48.52088
+      },
+      {
+        "construct": "coaching",
+        "band": "mid",
+        "target": "leave_government",
+        "n": 117124,
+        "pct": 5.53942
+      }
+    ],
+    "headline": [
+      {
+        "construct": "autonomy",
+        "target": "any_intent_to_leave",
+        "group_var": "all",
+        "group_value": "All respondents",
+        "n_low": 95244,
+        "n_high": 396415,
+        "n": 491659,
+        "raw_gap_pts": 32.2352,
+        "raw_ci_low": 31.8267,
+        "raw_ci_high": 32.6632,
+        "adj_gap_pts": 33.2664,
+        "adj_ci_low": 32.8395,
+        "adj_ci_high": 33.689,
+        "coverage": 0.9993,
+        "adj_ci_cluster": [
+          31.4476,
+          34.81388
+        ]
+      },
+      {
+        "construct": "autonomy",
+        "target": "leave_government",
+        "group_var": "all",
+        "group_value": "All respondents",
+        "n_low": 95244,
+        "n_high": 396415,
+        "n": 491659,
+        "raw_gap_pts": 4.8499,
+        "raw_ci_low": 4.6091,
+        "raw_ci_high": 5.0783,
+        "adj_gap_pts": 4.786,
+        "adj_ci_low": 4.5466,
+        "adj_ci_high": 5.0277,
+        "coverage": 0.9993,
+        "adj_ci_cluster": [
+          4.30926,
+          5.24417
+        ]
+      },
+      {
+        "construct": "voice",
+        "target": "any_intent_to_leave",
+        "group_var": "all",
+        "group_value": "All respondents",
+        "n_low": 147873,
+        "n_high": 279511,
+        "n": 427384,
+        "raw_gap_pts": 40.0105,
+        "raw_ci_low": 39.6929,
+        "raw_ci_high": 40.3687,
+        "adj_gap_pts": 40.6348,
+        "adj_ci_low": 40.3223,
+        "adj_ci_high": 41.001,
+        "coverage": 0.9996,
+        "adj_ci_cluster": [
+          38.90971,
+          42.04474
+        ]
+      },
+      {
+        "construct": "voice",
+        "target": "leave_government",
+        "group_var": "all",
+        "group_value": "All respondents",
+        "n_low": 147873,
+        "n_high": 279511,
+        "n": 427384,
+        "raw_gap_pts": 6.2949,
+        "raw_ci_low": 6.0934,
+        "raw_ci_high": 6.4878,
+        "adj_gap_pts": 6.2381,
+        "adj_ci_low": 6.0414,
+        "adj_ci_high": 6.4321,
+        "coverage": 0.9996,
+        "adj_ci_cluster": [
+          5.63874,
+          6.8685
+        ]
+      },
+      {
+        "construct": "coaching",
+        "target": "any_intent_to_leave",
+        "group_var": "all",
+        "group_value": "All respondents",
+        "n_low": 63892,
+        "n_high": 451005,
+        "n": 514897,
+        "raw_gap_pts": 39.9263,
+        "raw_ci_low": 39.4852,
+        "raw_ci_high": 40.408,
+        "adj_gap_pts": 39.566,
+        "adj_ci_low": 39.1371,
+        "adj_ci_high": 39.994,
+        "coverage": 0.9987,
+        "adj_ci_cluster": [
+          37.43227,
+          41.35594
+        ]
+      },
+      {
+        "construct": "coaching",
+        "target": "leave_government",
+        "group_var": "all",
+        "group_value": "All respondents",
+        "n_low": 63892,
+        "n_high": 451005,
+        "n": 514897,
+        "raw_gap_pts": 5.4366,
+        "raw_ci_low": 5.1547,
+        "raw_ci_high": 5.6975,
+        "adj_gap_pts": 5.4769,
+        "adj_ci_low": 5.2125,
+        "adj_ci_high": 5.7334,
+        "coverage": 0.9987,
+        "adj_ci_cluster": [
+          4.99883,
+          6.01472
+        ]
+      }
+    ],
+    "heterogeneity_tests": [
+      {
+        "construct": "autonomy",
+        "group_var": "race",
+        "levels": 5,
+        "df": 4,
+        "p_value": 2e-05,
+        "min_gap_pts": 29.34597,
+        "max_gap_pts": 33.74315,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.00016
+      },
+      {
+        "construct": "autonomy",
+        "group_var": "hispanic",
+        "levels": 3,
+        "df": 2,
+        "p_value": 0.0,
+        "min_gap_pts": 29.58347,
+        "max_gap_pts": 34.78176,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.0
+      },
+      {
+        "construct": "autonomy",
+        "group_var": "disability",
+        "levels": 3,
+        "df": 2,
+        "p_value": 0.0,
+        "min_gap_pts": 31.75479,
+        "max_gap_pts": 36.16581,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.0
+      },
+      {
+        "construct": "autonomy",
+        "group_var": "age_group",
+        "levels": 3,
+        "df": 2,
+        "p_value": 0.0162,
+        "min_gap_pts": 32.88234,
+        "max_gap_pts": 34.63994,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.06478
+      },
+      {
+        "construct": "autonomy",
+        "group_var": "supervisor_status",
+        "levels": 3,
+        "df": 2,
+        "p_value": 0.00075,
+        "min_gap_pts": 32.83559,
+        "max_gap_pts": 35.94092,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.00376
+      },
+      {
+        "construct": "autonomy",
+        "group_var": "federal_tenure",
+        "levels": 4,
+        "df": 3,
+        "p_value": 0.0,
+        "min_gap_pts": 28.51117,
+        "max_gap_pts": 35.34601,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.0
+      },
+      {
+        "construct": "autonomy",
+        "group_var": "sex",
+        "levels": 3,
+        "df": 2,
+        "p_value": 0.0,
+        "min_gap_pts": 31.0657,
+        "max_gap_pts": 34.63244,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.0
+      },
+      {
+        "construct": "autonomy",
+        "group_var": "military_service",
+        "levels": 3,
+        "df": 2,
+        "p_value": 0.0,
+        "min_gap_pts": 31.77412,
+        "max_gap_pts": 36.40576,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.0
+      },
+      {
+        "construct": "autonomy",
+        "group_var": "telework",
+        "levels": 5,
+        "df": 4,
+        "p_value": 0.0,
+        "min_gap_pts": 28.50534,
+        "max_gap_pts": 36.01447,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.0
+      },
+      {
+        "construct": "autonomy",
+        "group_var": "agency_code",
+        "levels": 36,
+        "df": 35,
+        "p_value": 0.0,
+        "min_gap_pts": 13.29638,
+        "max_gap_pts": 39.86442,
+        "all_levels_positive_ci": false,
+        "p_holm": 0.0
+      },
+      {
+        "construct": "voice",
+        "group_var": "race",
+        "levels": 5,
+        "df": 4,
+        "p_value": 0.0,
+        "min_gap_pts": 37.70568,
+        "max_gap_pts": 43.26125,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.0
+      },
+      {
+        "construct": "voice",
+        "group_var": "hispanic",
+        "levels": 3,
+        "df": 2,
+        "p_value": 0.0,
+        "min_gap_pts": 38.76602,
+        "max_gap_pts": 43.49915,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.0
+      },
+      {
+        "construct": "voice",
+        "group_var": "disability",
+        "levels": 3,
+        "df": 2,
+        "p_value": 0.0,
+        "min_gap_pts": 38.926,
+        "max_gap_pts": 44.6617,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.0
+      },
+      {
+        "construct": "voice",
+        "group_var": "age_group",
+        "levels": 3,
+        "df": 2,
+        "p_value": 0.0,
+        "min_gap_pts": 39.0693,
+        "max_gap_pts": 44.05756,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.0
+      },
+      {
+        "construct": "voice",
+        "group_var": "supervisor_status",
+        "levels": 3,
+        "df": 2,
+        "p_value": 0.01841,
+        "min_gap_pts": 40.41789,
+        "max_gap_pts": 44.10671,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.06478
+      },
+      {
+        "construct": "voice",
+        "group_var": "federal_tenure",
+        "levels": 4,
+        "df": 3,
+        "p_value": 0.0,
+        "min_gap_pts": 32.57597,
+        "max_gap_pts": 44.9842,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.0
+      },
+      {
+        "construct": "voice",
+        "group_var": "sex",
+        "levels": 3,
+        "df": 2,
+        "p_value": 0.0,
+        "min_gap_pts": 38.58956,
+        "max_gap_pts": 44.00467,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.0
+      },
+      {
+        "construct": "voice",
+        "group_var": "military_service",
+        "levels": 3,
+        "df": 2,
+        "p_value": 0.0,
+        "min_gap_pts": 39.25561,
+        "max_gap_pts": 45.8489,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.0
+      },
+      {
+        "construct": "voice",
+        "group_var": "telework",
+        "levels": 5,
+        "df": 4,
+        "p_value": 0.0,
+        "min_gap_pts": 35.25154,
+        "max_gap_pts": 50.5306,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.0
+      },
+      {
+        "construct": "voice",
+        "group_var": "agency_code",
+        "levels": 36,
+        "df": 35,
+        "p_value": 0.0,
+        "min_gap_pts": 22.10554,
+        "max_gap_pts": 50.66463,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.0
+      },
+      {
+        "construct": "coaching",
+        "group_var": "race",
+        "levels": 5,
+        "df": 4,
+        "p_value": 0.12547,
+        "min_gap_pts": 37.1949,
+        "max_gap_pts": 40.03383,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.20873
+      },
+      {
+        "construct": "coaching",
+        "group_var": "hispanic",
+        "levels": 3,
+        "df": 2,
+        "p_value": 3e-05,
+        "min_gap_pts": 36.64112,
+        "max_gap_pts": 39.98396,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.00022
+      },
+      {
+        "construct": "coaching",
+        "group_var": "disability",
+        "levels": 3,
+        "df": 2,
+        "p_value": 0.0,
+        "min_gap_pts": 38.21556,
+        "max_gap_pts": 42.05695,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.0
+      },
+      {
+        "construct": "coaching",
+        "group_var": "age_group",
+        "levels": 3,
+        "df": 2,
+        "p_value": 0.0,
+        "min_gap_pts": 38.56268,
+        "max_gap_pts": 42.29734,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.0
+      },
+      {
+        "construct": "coaching",
+        "group_var": "supervisor_status",
+        "levels": 3,
+        "df": 2,
+        "p_value": 0.10437,
+        "min_gap_pts": 39.32775,
+        "max_gap_pts": 40.4865,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.20873
+      },
+      {
+        "construct": "coaching",
+        "group_var": "federal_tenure",
+        "levels": 4,
+        "df": 3,
+        "p_value": 0.0,
+        "min_gap_pts": 33.00239,
+        "max_gap_pts": 43.21314,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.0
+      },
+      {
+        "construct": "coaching",
+        "group_var": "sex",
+        "levels": 3,
+        "df": 2,
+        "p_value": 0.00055,
+        "min_gap_pts": 38.5446,
+        "max_gap_pts": 40.96878,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.00328
+      },
+      {
+        "construct": "coaching",
+        "group_var": "military_service",
+        "levels": 3,
+        "df": 2,
+        "p_value": 0.0,
+        "min_gap_pts": 38.47953,
+        "max_gap_pts": 41.41843,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.0
+      },
+      {
+        "construct": "coaching",
+        "group_var": "telework",
+        "levels": 5,
+        "df": 4,
+        "p_value": 0.0,
+        "min_gap_pts": 34.17898,
+        "max_gap_pts": 42.96858,
+        "all_levels_positive_ci": true,
+        "p_holm": 0.0
+      },
+      {
+        "construct": "coaching",
+        "group_var": "agency_code",
+        "levels": 36,
+        "df": 35,
+        "p_value": 0.0,
+        "min_gap_pts": 21.47495,
+        "max_gap_pts": 56.26706,
+        "all_levels_positive_ci": false,
+        "p_holm": 0.0
+      }
+    ]
+  }
+}

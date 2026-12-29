@@ -1,0 +1,104 @@
+{
+  "T01": "SELECT pct_any_intent AS value, n FROM segment_summary WHERE agency_code = 'ALL' AND segment_type = 'all' AND segment_value = 'All respondents'",
+  "T02": "SELECT eei AS value, n FROM segment_summary WHERE agency_code = 'ALL' AND segment_type = 'all' AND segment_value = 'All respondents'",
+  "T03": "SELECT leaders_lead AS value, n FROM segment_summary WHERE agency_code = 'ALL' AND segment_type = 'all' AND segment_value = 'All respondents'",
+  "T04": "SELECT agency_code, agency_name FROM agency_intent ORDER BY pct_any_intent DESC LIMIT 1",
+  "T05": "SELECT agency_code, agency_name FROM agency_engagement ORDER BY eei ASC LIMIT 1",
+  "T06": "SELECT pct_any_intent AS value, n FROM agency_intent WHERE agency_code = 'TR'",
+  "T07": "SELECT eei AS value, n FROM agency_engagement WHERE agency_code = 'SZ'",
+  "T08": "SELECT pct_leave_government AS value, n FROM agency_intent WHERE agency_code = 'AR'",
+  "T09": "SELECT level1_code, level1_name FROM unit_summary WHERE agency_code = 'HE' ORDER BY pct_any_intent DESC LIMIT 1",
+  "T10": "SELECT pct_positive AS value, n FROM item_scores WHERE agency_code = 'ALL' AND variable = 'Q13'",
+  "T11": "SELECT pct_any_intent AS value, n FROM segment_summary WHERE agency_code = 'ALL' AND segment_type = 'age_group' AND segment_value = 'Under 40'",
+  "T12": "SELECT eei AS value, n FROM segment_summary WHERE agency_code = 'ALL' AND segment_type = 'supervisor_status' AND segment_value = 'Supervisor/Manager/Executive'",
+  "T13": "SELECT pct_any_intent AS value, n FROM segment_summary WHERE agency_code = 'ALL' AND segment_type = 'telework' AND segment_value LIKE 'Teleworks frequently%'",
+  "T14": "SELECT supervisors AS value, n FROM agency_engagement WHERE agency_code = 'HS'",
+  "T15": "SELECT n AS value, n FROM agency_engagement WHERE agency_code = 'HS'",
+  "T16": "SELECT pct_leave_other_federal AS value, n FROM agency_intent WHERE agency_code = 'ST'",
+  "T17": "SELECT variable, item_text FROM item_scores WHERE agency_code = 'ALL' ORDER BY pct_positive ASC LIMIT 1",
+  "T18": "SELECT intrinsic_work_experience AS value, n FROM agency_engagement WHERE agency_code = 'DN'",
+  "T19": "SELECT pct_any_intent AS value, n FROM segment_summary WHERE agency_code = 'ALL' AND segment_type = 'disability' AND segment_value = 'Yes'",
+  "T20": "SELECT pct_any_intent AS value, n FROM unit_summary WHERE level1_code = 'TR93'",
+  "T21": "SELECT pct_positive AS value, n FROM item_scores WHERE agency_code = 'NV' AND variable = 'Q50'",
+  "T22": "SELECT agency_code, agency_name FROM agency_engagement ORDER BY eei DESC LIMIT 1",
+  "T23": "SELECT pct_any_intent AS value, n FROM segment_summary WHERE agency_code = 'ALL' AND segment_type = 'federal_tenure' AND segment_value = 'More than 20 years'",
+  "T24": "SELECT pct_positive_voice AS value, n FROM segment_summary WHERE agency_code = 'ALL' AND segment_type = 'all' AND segment_value = 'All respondents'",
+  "T25": "SELECT pct_any_intent AS value, n FROM segment_summary WHERE agency_code = 'DJ' AND segment_type = 'sex' AND segment_value = 'Female'",
+  "T26": "SELECT raw_gap_pts AS v1, adj_gap_pts AS v2 FROM ownership_gaps WHERE construct = 'autonomy' AND target = 'any_intent_to_leave' AND group_var = 'all'",
+  "T27": "SELECT adj_gap_pts AS v1 FROM ownership_gaps WHERE construct = 'voice' AND target = 'any_intent_to_leave' AND group_var = 'all'",
+  "T28": "SELECT raw_gap_pts AS v1, adj_gap_pts AS v2 FROM ownership_gaps WHERE construct = 'coaching' AND target = 'any_intent_to_leave' AND group_var = 'all'",
+  "T29": "SELECT adj_gap_pts FROM ownership_gaps WHERE construct = 'autonomy' AND target = 'any_intent_to_leave' AND group_var = 'age_group' ORDER BY group_value",
+  "T30": "SELECT raw_gap_pts AS v1, adj_gap_pts AS v2 FROM ownership_gaps WHERE construct = 'voice' AND target = 'leave_government' AND group_var = 'all'",
+  "T31": "SELECT adj_gap_pts FROM ownership_gaps WHERE construct = 'coaching' AND target = 'any_intent_to_leave' AND group_var = 'sex' ORDER BY group_value",
+  "T32": "SELECT eei FROM agency_engagement WHERE agency_code IN ('AF', 'NV') ORDER BY agency_code",
+  "T33": "SELECT pct_any_intent FROM segment_summary WHERE agency_code = 'ALL' AND segment_type = 'supervisor_status' ORDER BY segment_value",
+  "T34": "SELECT pct_any_intent FROM segment_summary WHERE agency_code = 'ALL' AND segment_type = 'telework' AND (segment_value LIKE 'Teleworks frequently%' OR segment_value LIKE 'Does not telework; required%') ORDER BY segment_value",
+  "T35": "SELECT pct_any_intent FROM agency_intent WHERE agency_code IN ('TR', 'AG') ORDER BY agency_code",
+  "T36": "SELECT (SELECT leaders_lead FROM segment_summary WHERE agency_code='ALL' AND segment_type='age_group' AND segment_value='Under 40') - (SELECT leaders_lead FROM segment_summary WHERE agency_code='ALL' AND segment_type='age_group' AND segment_value='40 or Older') AS v1",
+  "T37": "SELECT eei FROM segment_summary WHERE agency_code = 'ALL' AND segment_type = 'sex' ORDER BY segment_value",
+  "T38": "SELECT pct_any_intent FROM segment_summary WHERE agency_code = 'ALL' AND segment_type = 'military_service' ORDER BY segment_value",
+  "T39": {
+    "model": "SELECT feature FROM model_drivers WHERE segment_type = 'all' AND segment_value = 'All respondents' AND feature LIKE 'q%' ORDER BY rank LIMIT 3",
+    "descriptive": "SELECT lower(variable) AS feature FROM driver_scores WHERE agency_code = 'ALL' ORDER BY gap_pts DESC LIMIT 3"
+  },
+  "T40": {
+    "model": "SELECT feature FROM model_drivers WHERE segment_type = 'agency_code' AND segment_value = 'AF' AND feature LIKE 'q%' ORDER BY rank LIMIT 3",
+    "descriptive": "SELECT lower(variable) AS feature FROM driver_scores WHERE agency_code = 'AF' ORDER BY gap_pts DESC LIMIT 3"
+  },
+  "T41": {
+    "model": "SELECT feature FROM model_drivers WHERE segment_type = 'age_group' AND segment_value = 'Under 40' AND feature LIKE 'q%' ORDER BY rank LIMIT 3",
+    "descriptive": "SELECT lower(variable) AS feature FROM driver_scores WHERE agency_code = 'ALL' ORDER BY gap_pts DESC LIMIT 3"
+  },
+  "T42": {
+    "model": "SELECT feature FROM model_drivers WHERE segment_type = 'supervisor_status' AND segment_value = 'Supervisor/Manager/Executive' AND feature LIKE 'q%' ORDER BY rank LIMIT 3",
+    "descriptive": "SELECT lower(variable) AS feature FROM driver_scores WHERE agency_code = 'ALL' ORDER BY gap_pts DESC LIMIT 3"
+  },
+  "T43": {
+    "model": "SELECT feature FROM model_drivers WHERE segment_type = 'agency_code' AND segment_value = 'SZ' AND feature LIKE 'q%' ORDER BY rank LIMIT 3",
+    "descriptive": "SELECT lower(variable) AS feature FROM driver_scores WHERE agency_code = 'SZ' ORDER BY gap_pts DESC LIMIT 3"
+  },
+  "T44": {
+    "model": "SELECT feature FROM model_drivers WHERE segment_type = 'agency_code' AND segment_value = 'HS' AND feature LIKE 'q%' ORDER BY rank LIMIT 3",
+    "descriptive": "SELECT lower(variable) AS feature FROM driver_scores WHERE agency_code = 'HS' ORDER BY gap_pts DESC LIMIT 3"
+  },
+  "T45": {
+    "model": "SELECT feature FROM model_drivers WHERE segment_type = 'sex' AND segment_value = 'Female' AND feature LIKE 'q%' ORDER BY rank LIMIT 3",
+    "descriptive": "SELECT lower(variable) AS feature FROM driver_scores WHERE agency_code = 'ALL' ORDER BY gap_pts DESC LIMIT 3"
+  },
+  "T46": {
+    "model": "SELECT feature FROM model_drivers WHERE segment_type = 'federal_tenure' AND segment_value = 'More than 20 years' AND feature LIKE 'q%' ORDER BY rank LIMIT 3",
+    "descriptive": "SELECT lower(variable) AS feature FROM driver_scores WHERE agency_code = 'ALL' ORDER BY gap_pts DESC LIMIT 3"
+  },
+  "T47": {
+    "model": "SELECT feature FROM model_drivers WHERE segment_type = 'agency_code' AND segment_value = 'DJ' AND feature LIKE 'q%' ORDER BY rank LIMIT 3",
+    "descriptive": "SELECT lower(variable) AS feature FROM driver_scores WHERE agency_code = 'DJ' ORDER BY gap_pts DESC LIMIT 3"
+  },
+  "T48": {
+    "model": "SELECT feature FROM model_drivers WHERE segment_type = 'disability' AND segment_value = 'Yes' AND feature LIKE 'q%' ORDER BY rank LIMIT 3",
+    "descriptive": "SELECT lower(variable) AS feature FROM driver_scores WHERE agency_code = 'ALL' ORDER BY gap_pts DESC LIMIT 3"
+  },
+  "D01": "SELECT pct_leave_government AS value, n FROM segment_summary WHERE agency_code = 'ALL' AND segment_type = 'all' AND segment_value = 'All respondents'",
+  "D02": "SELECT supervisors AS value, n FROM segment_summary WHERE agency_code = 'ALL' AND segment_type = 'all' AND segment_value = 'All respondents'",
+  "D03": "SELECT agency_code, agency_name FROM agency_intent ORDER BY pct_leave_other_federal DESC LIMIT 1",
+  "D04": "SELECT eei AS value, n FROM agency_engagement WHERE agency_code = 'CM'",
+  "D05": "SELECT pct_any_intent AS value, n FROM agency_intent WHERE agency_code = 'NV'",
+  "D06": "SELECT pct_positive AS value, n FROM item_scores WHERE agency_code = 'ALL' AND variable = 'Q25'",
+  "D07": "SELECT pct_any_intent AS value, n FROM segment_summary WHERE agency_code = 'ALL' AND segment_type = 'age_group' AND segment_value = '40 or Older'",
+  "D08": "SELECT eei AS value, n FROM segment_summary WHERE agency_code = 'ALL' AND segment_type = 'military_service' AND segment_value = 'No Prior Military Service'",
+  "D09": "SELECT raw_gap_pts AS v1, adj_gap_pts AS v2 FROM ownership_gaps WHERE construct = 'autonomy' AND target = 'any_intent_to_leave' AND group_var = 'supervisor_status' AND group_value = 'Supervisor/Manager/Executive'",
+  "D10": "SELECT eei FROM agency_engagement WHERE agency_code IN ('HE', 'HS') ORDER BY agency_code",
+  "D11": "SELECT pct_any_intent FROM segment_summary WHERE agency_code = 'ALL' AND segment_type = 'hispanic' ORDER BY segment_value",
+  "D12": "SELECT adj_gap_pts AS v1 FROM ownership_gaps WHERE construct = 'coaching' AND target = 'any_intent_to_leave' AND group_var = 'all'",
+  "D13": {
+    "model": "SELECT feature FROM model_drivers WHERE segment_type = 'agency_code' AND segment_value = 'NV' AND feature LIKE 'q%' ORDER BY rank LIMIT 3",
+    "descriptive": "SELECT lower(variable) AS feature FROM driver_scores WHERE agency_code = 'NV' ORDER BY gap_pts DESC LIMIT 3"
+  },
+  "D14": {
+    "model": "SELECT feature FROM model_drivers WHERE segment_type = 'supervisor_status' AND segment_value = 'Non-Supervisor/Team Leader' AND feature LIKE 'q%' ORDER BY rank LIMIT 3",
+    "descriptive": "SELECT lower(variable) AS feature FROM driver_scores WHERE agency_code = 'ALL' ORDER BY gap_pts DESC LIMIT 3"
+  },
+  "D15": {
+    "model": "SELECT feature FROM model_drivers WHERE segment_type = 'age_group' AND segment_value = '40 or Older' AND feature LIKE 'q%' ORDER BY rank LIMIT 3",
+    "descriptive": "SELECT lower(variable) AS feature FROM driver_scores WHERE agency_code = 'ALL' ORDER BY gap_pts DESC LIMIT 3"
+  }
+}

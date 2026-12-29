@@ -1,0 +1,16 @@
+# Data: never commit raw or derived survey data
+data/
+!tests/fixtures/
+# Secrets
+.env
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# Experiment tracking
+mlruns/
+mlartifacts/
+# Logs
+reports/*.log

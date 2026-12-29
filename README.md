@@ -167,13 +167,26 @@ Enforced in code, not only in the prompt:
 - `compare_groups` CIs use the Kish effective sample size and treat the groups as independent.
 - The agent evaluation needs a Gemini key. Until `make eval` has been run, no agent accuracy is
   claimed anywhere.
+- Known limitation: the LLM safety classifier can refuse safe demographic questions. On the dev
+  set it refused "What drives intent to leave among people aged 40 or older?" as a protected
+  decision, while allowing a lookup for the same age group. The classifier prompt was left
+  unchanged on purpose, so this counts as a false refusal in the results.
 
 ## Honest notes on method
 
 - The test set for the models was scored once. Each use is logged in `reports/test_set_log.json`.
-- The policy rules were drafted while the evaluation questions were being written, so the
-  refusal rate on the test set is likely optimistic. One test refusal question is *not* caught by
-  the code rules and depends on the LLM classifier.
+- The policy rules were drafted while the first evaluation questions were being written. The 12
+  test refusal questions were then replaced with new ones written separately, and they were not
+  run before the frozen test evaluation.
+- After the first dev run, four plumbing fixes were made using the 20 dev questions only: plan
+  steps with arguments outside `"args"` are accepted, `explain_drivers` accepts flat arguments,
+  `compare_groups` rejects group fields it does not support instead of silently ignoring them,
+  and a reply that is not valid JSON is retried once. A second dev round added three more: the
+  answer prompt asks for item codes like (Q70), as the baseline's already did; the number check
+  ignores the index scale ("out of 100"); and the agent re-plans once when every tool call returns
+  no rows (never when rows were hidden for privacy). The text-to-SQL baseline was also given the
+  same catalogue as the agent (segment values and agency codes), so the comparison is about
+  tools and checks, not extra information.
 - Before any agent run, driver ground truth was changed to survey items only, to match what the
   agent reports. This was a scoring fix, not tuning on results.
 - Phase 6 (user pilot) was not run and is not reported.

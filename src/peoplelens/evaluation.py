@@ -23,9 +23,9 @@ import numpy as np
 from peoplelens import config
 from peoplelens.agent import gold_db
 from peoplelens.agent.graph import Agent
-from peoplelens.agent.llm import LLM, QuotaExhausted, from_env, parse_json
+from peoplelens.agent.llm import LLM, QuotaExhausted, complete_json, from_env
 from peoplelens.agent.sql_guard import UnsafeSQL
-from peoplelens.agent.tools import Toolbox
+from peoplelens.agent.tools import Toolbox, catalogue
 from peoplelens.agent.verifier import numbers_in_text, verify
 from peoplelens.results import update_results
 
@@ -175,7 +175,7 @@ def traceable_share(ans: dict, question: str) -> float | None:
 # ---------------------------------------------------------------- systems
 def _json_reply(llm: LLM, system: str, user: str) -> dict:
     try:
-        return parse_json(llm.complete(system, user))
+        return complete_json(llm, system, user)
     except (ValueError, json.JSONDecodeError):
         return {"answer": "", "refused": False}
 
@@ -195,7 +195,8 @@ class TextToSQL:
     def __init__(self, llm: LLM) -> None:
         self.llm = llm
         self.con = gold_db.connect()
-        self.catalogue = json.dumps(gold_db.schema(self.con))
+        # same catalogue as the agent (tables, segment values, agency codes): a fair baseline
+        self.catalogue = json.dumps(catalogue(self.con), default=str)
 
     def __call__(self, question: str) -> dict:
         out = _json_reply(

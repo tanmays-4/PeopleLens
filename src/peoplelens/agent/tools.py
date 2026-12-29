@@ -40,8 +40,34 @@ TABLE_NOTES = {
     "item_dictionary": "survey item code, wording, index, dimension",
     "model_drivers": "LightGBM SHAP top-10 drivers of intent to leave by segment",
     "ownership_gaps": "low-vs-high autonomy/voice/coaching gaps in intent to leave, raw and "
-    "adjusted, with 95% CIs",
+    "adjusted, with 95% CIs; group_var 'all' = everyone, otherwise a segment type with its "
+    "group_value (for example group_var 'supervisor_status')",
 }
+
+
+GROUP_KEYS = {"agency_code", "segment_type", "segment_value"}
+
+
+def catalogue(con: duckdb.DuckDBPyConnection) -> dict:
+    """Tables, metrics, segment values and agency codes: what a planner needs to write SQL."""
+    segs = con.execute(
+        "SELECT segment_type, list(DISTINCT segment_value ORDER BY segment_value) "
+        "FROM segment_summary WHERE agency_code = 'ALL' GROUP BY 1 ORDER BY 1"
+    ).fetchall()
+    agencies = con.execute(
+        "SELECT agency_code, agency_name FROM agency_engagement ORDER BY 1"
+    ).fetchall()
+    return {
+        "tables": {
+            t: {"about": TABLE_NOTES.get(t, ""), "columns": cols}
+            for t, cols in gold_db.schema(con).items()
+        },
+        "proportion_metrics": PROPORTION_METRICS,
+        "index_metrics": INDEX_METRICS,
+        "segments": {t: v for t, v in segs},
+        "agencies": dict(agencies),
+        "rules": "Groups under 10 respondents are hidden. All percentages are weighted.",
+    }
 
 
 @dataclass
@@ -121,25 +147,7 @@ class Toolbox:
     # -- tools -----------------------------------------------------------------------
     def list_metrics(self) -> dict:
         """Which measures, segments and tables exist."""
-        segs = self.con.execute(
-            "SELECT segment_type, list(DISTINCT segment_value ORDER BY segment_value) "
-            "FROM segment_summary WHERE agency_code = 'ALL' GROUP BY 1 ORDER BY 1"
-        ).fetchall()
-        agencies = self.con.execute(
-            "SELECT agency_code, agency_name FROM agency_engagement ORDER BY 1"
-        ).fetchall()
-        info = {
-            "tables": {
-                t: {"about": TABLE_NOTES.get(t, ""), "columns": cols}
-                for t, cols in gold_db.schema(self.con).items()
-            },
-            "proportion_metrics": PROPORTION_METRICS,
-            "index_metrics": INDEX_METRICS,
-            "segments": {t: v for t, v in segs},
-            "agencies": dict(agencies),
-            "rules": "Groups under 10 respondents are hidden. All percentages are weighted.",
-        }
-        return self._record(ToolResult("list_metrics", {}, rows=[info]))
+        return self._record(ToolResult("list_metrics", {}, rows=[catalogue(self.con)]))
 
     def query_gold(self, sql: str) -> dict:
         """Run one read-only SELECT on gold tables (guarded, limited, privacy-filtered)."""
@@ -158,6 +166,14 @@ class Toolbox:
         )
 
     def _segment_row(self, g: dict) -> pd.Series:
+        extra = set(g) - GROUP_KEYS
+        if extra:
+            raise ValueError(
+                f"unknown group field(s) {sorted(extra)}: a group is only agency_code, "
+                "segment_type and segment_value (one segment, no cross-filters). For "
+                "autonomy/voice/coaching gaps within a subgroup, query ownership_gaps by "
+                "group_var and group_value."
+            )
         agency = g.get("agency_code", "ALL")
         seg_type = g.get("segment_type", "all")
         value = g.get("segment_value", "All respondents")
@@ -249,8 +265,18 @@ class Toolbox:
         row["direction"] = "low minus high"
         return row
 
-    def explain_drivers(self, segment: dict | None = None) -> dict:
-        """Saved group-level drivers: model SHAP ranking and descriptive item gaps."""
+    def explain_drivers(
+        self,
+        segment: dict | None = None,
+        segment_type: str | None = None,
+        segment_value: str | None = None,
+    ) -> dict:
+        """Saved group-level drivers: model SHAP ranking and descriptive item gaps.
+
+        Takes {"segment": {...}} or the flat form segment_type=..., segment_value=...
+        """
+        if segment is None and segment_type is not None:
+            segment = {"segment_type": segment_type, "segment_value": segment_value}
         segment = segment or {"segment_type": "all", "segment_value": "All respondents"}
         st = segment.get("segment_type", "all")
         sv = segment.get("segment_value", "All respondents")
@@ -293,9 +319,10 @@ class Toolbox:
         rid = int(spec["result_id"])
         if not 0 <= rid < len(self.history):
             raise ValueError("result_id does not refer to an earlier tool result")
-        rows = self.history[rid].rows
         x, y = spec["x"], spec["y"]
-        if not rows or x not in rows[0] or y not in rows[0]:
+        # a result can mix row kinds (explain_drivers: model + descriptive rows)
+        rows = [r for r in self.history[rid].rows if x in r and y in r]
+        if not rows:
             raise ValueError("x and y must be columns of that result")
         chart = {
             "$schema": "https://vega.github.io/schema/vega-lite/v5.json",

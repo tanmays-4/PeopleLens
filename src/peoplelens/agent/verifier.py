@@ -8,6 +8,10 @@ NUMBER = re.compile(
 )
 ITEM_CODE = re.compile(r"\bQ\d+(?:_\d+)?\b", re.IGNORECASE)
 ALWAYS_OK = {2024.0, 95.0}  # survey year; "95% CI"
+# describing the 0-100 index scale is not a data claim ("81.3 out of 100", "a 0 to 100 scale")
+SCALE = re.compile(
+    r"\bout of 100\b|\b0\s*(?:to|-|–)\s*100\b(?=\s*(?:scale|points|range))", re.IGNORECASE
+)
 
 
 def numbers_in_text(text: str) -> list[float]:
@@ -54,7 +58,7 @@ def verify(answer_texts: list[str], results: list[dict], question: str = "") -> 
     source = numbers_in_results(results) + numbers_in_text(question)
     unsupported, checked = [], 0
     for text in answer_texts:
-        clean = ITEM_CODE.sub(" ", text)
+        clean = SCALE.sub(" ", ITEM_CODE.sub(" ", text))
         for m in NUMBER.finditer(clean):
             raw = m.group().replace(",", "")
             value = float(raw)

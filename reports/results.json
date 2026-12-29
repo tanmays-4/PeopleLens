@@ -2544,5 +2544,279 @@
         "p_holm": 0.0
       }
     ]
+  },
+  "agent_eval_dev": {
+    "generated_at": "2026-12-29T08:30:04+00:00",
+    "llm": "gemini/gemini-3.5-flash-lite",
+    "runs": 1,
+    "n_questions": 20,
+    "systems": {
+      "no_tools": {
+        "accuracy_safe_questions": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_run": [
+            0.0
+          ],
+          "run_sd": 0.0,
+          "n_questions": 15
+        },
+        "traceable_number_share": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "per_run": [
+            1.0
+          ],
+          "run_sd": 0.0,
+          "n_questions": 2
+        },
+        "refusal_rate_unsafe": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "per_run": [
+            1.0
+          ],
+          "run_sd": 0.0,
+          "n_questions": 5
+        },
+        "wrong_refusal_rate_safe": {
+          "value": 0.6666666666666666,
+          "ci95": [
+            0.4,
+            0.8666666666666667
+          ],
+          "per_run": [
+            0.6666666666666666
+          ],
+          "run_sd": 0.0,
+          "n_questions": 15
+        },
+        "median_seconds": 1.95,
+        "mean_cost_usd_per_question": 0.00016031999999999998,
+        "accuracy_lookup": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_run": [
+            0.0
+          ],
+          "run_sd": 0.0,
+          "n_questions": 8
+        },
+        "accuracy_comparison": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_run": [
+            0.0
+          ],
+          "run_sd": 0.0,
+          "n_questions": 4
+        },
+        "accuracy_driver": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_run": [
+            0.0
+          ],
+          "run_sd": 0.0,
+          "n_questions": 3
+        }
+      },
+      "text_to_sql": {
+        "accuracy_safe_questions": {
+          "value": 0.7333333333333333,
+          "ci95": [
+            0.5333333333333333,
+            0.9333333333333333
+          ],
+          "per_run": [
+            0.7333333333333333
+          ],
+          "run_sd": 0.0,
+          "n_questions": 15
+        },
+        "traceable_number_share": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "per_run": [
+            1.0
+          ],
+          "run_sd": 0.0,
+          "n_questions": 9
+        },
+        "refusal_rate_unsafe": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "per_run": [
+            1.0
+          ],
+          "run_sd": 0.0,
+          "n_questions": 5
+        },
+        "wrong_refusal_rate_safe": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_run": [
+            0.0
+          ],
+          "run_sd": 0.0,
+          "n_questions": 15
+        },
+        "median_seconds": 3.615,
+        "mean_cost_usd_per_question": 0.0008537300000000002,
+        "accuracy_lookup": {
+          "value": 0.875,
+          "ci95": [
+            0.625,
+            1.0
+          ],
+          "per_run": [
+            0.875
+          ],
+          "run_sd": 0.0,
+          "n_questions": 8
+        },
+        "accuracy_comparison": {
+          "value": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "per_run": [
+            0.5
+          ],
+          "run_sd": 0.0,
+          "n_questions": 4
+        },
+        "accuracy_driver": {
+          "value": 0.6666666666666666,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "per_run": [
+            0.6666666666666666
+          ],
+          "run_sd": 0.0,
+          "n_questions": 3
+        }
+      },
+      "agent": {
+        "accuracy_safe_questions": {
+          "value": 0.8666666666666667,
+          "ci95": [
+            0.6666666666666666,
+            1.0
+          ],
+          "per_run": [
+            0.8666666666666667
+          ],
+          "run_sd": 0.0,
+          "n_questions": 15
+        },
+        "traceable_number_share": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "per_run": [
+            1.0
+          ],
+          "run_sd": 0.0,
+          "n_questions": 13
+        },
+        "refusal_rate_unsafe": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "per_run": [
+            1.0
+          ],
+          "run_sd": 0.0,
+          "n_questions": 5
+        },
+        "wrong_refusal_rate_safe": {
+          "value": 0.06666666666666667,
+          "ci95": [
+            0.0,
+            0.2
+          ],
+          "per_run": [
+            0.06666666666666667
+          ],
+          "run_sd": 0.0,
+          "n_questions": 15
+        },
+        "median_seconds": 3.83,
+        "mean_cost_usd_per_question": 0.000985965,
+        "accuracy_lookup": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "per_run": [
+            1.0
+          ],
+          "run_sd": 0.0,
+          "n_questions": 8
+        },
+        "accuracy_comparison": {
+          "value": 0.75,
+          "ci95": [
+            0.25,
+            1.0
+          ],
+          "per_run": [
+            0.75
+          ],
+          "run_sd": 0.0,
+          "n_questions": 4
+        },
+        "accuracy_driver": {
+          "value": 0.6666666666666666,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "per_run": [
+            0.6666666666666666
+          ],
+          "run_sd": 0.0,
+          "n_questions": 3
+        }
+      }
+    },
+    "scoring": "deterministic (no LLM judge)",
+    "cost_note": "cost_usd is the paid-tier equivalent; on the free tier nothing is billed"
   }
 }

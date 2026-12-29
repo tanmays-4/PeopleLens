@@ -66,6 +66,23 @@ def parse_json(text: str) -> dict:
     return json.loads(m.group())
 
 
+JSON_RETRY_NOTE = (
+    "\n\nYour previous reply was not valid JSON. Reply with one valid JSON object only."
+)
+
+
+def complete_json(llm: "LLM", system: str, user: str) -> dict:
+    """Ask for a JSON reply; if it does not parse, ask once more with a short reminder.
+
+    The retry prompt differs from the first, so the cache stores both replies and a
+    resumed run replays the same pair. Raises if the second reply does not parse either.
+    """
+    try:
+        return parse_json(llm.complete(system, user))
+    except (ValueError, json.JSONDecodeError):
+        return parse_json(llm.complete(system, user + JSON_RETRY_NOTE))
+
+
 def estimate_tokens(text: str) -> int:
     """Rough token count (about 4 characters per token) for rate limiting and estimates."""
     return len(text) // 4 + 1

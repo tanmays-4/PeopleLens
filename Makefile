@@ -1,4 +1,4 @@
-.PHONY: setup pipeline phase2 demo eval-dev eval app assets docs cv test lint
+.PHONY: setup pipeline phase2 demo estimate eval-dev eval app assets docs cv test lint
 
 setup:
 	uv sync
@@ -11,6 +11,9 @@ phase2:        ## Phase 2: models, shared-ownership analysis, fairness (touches 
 
 demo:          ## saved answers for the app's demo mode (no API key needed)
 	uv run python scripts/make_demo_answers.py
+
+estimate:      ## requests, time and cost for eval-dev and eval (sends nothing)
+	uv run python scripts/estimate_eval.py
 
 eval-dev:      ## Phase 4 on the 20 dev questions (needs an LLM in .env)
 	uv run python -m peoplelens.evaluation --split dev --runs 1

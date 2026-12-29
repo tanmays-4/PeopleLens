@@ -165,7 +165,7 @@ Enforced in code, not only in the prompt:
 - Confidence intervals for the shared-ownership gaps treat respondents as independent. A
   cluster bootstrap by work unit is reported for the headline gaps and is wider.
 - `compare_groups` CIs use the Kish effective sample size and treat the groups as independent.
-- The agent evaluation needs an LLM key. Until `make eval` has been run, no agent accuracy is
+- The agent evaluation needs a Gemini key. Until `make eval` has been run, no agent accuracy is
   claimed anywhere.
 
 ## Honest notes on method
@@ -206,13 +206,30 @@ make docs        # regenerate the README results and docs/hr_brief.md
 make app
 ```
 
-**Agent evaluation** (needs `LLM_PROVIDER` and credentials in `.env`, for example via `ant auth login`):
+**Agent evaluation** uses Google Gemini (`gemini-3.5-flash-lite`) by default. Put your key in
+`.env` as `LLM_API_KEY` (see `.env.example`), and set `LLM_RPM` / `LLM_RPD` to the limits AI
+Studio shows for your project.
 
 ```bash
 make eval-dev    # 20 dev questions, 1 run
 make eval        # 60 frozen test questions x 3 systems x 3 runs; writes reports/error_analysis.md
 make docs
 ```
+
+- **Free-tier safe:** a client-side limiter keeps under your requests-per-minute and
+  requests-per-day limits. The daily count is saved to disk and resets at midnight Pacific time,
+  like Google's quota. When the daily budget runs out, the run stops cleanly.
+- **Resumable:** every answer is saved the moment it is scored
+  (`reports/eval_runs/<split>_<system>.jsonl`). Re-running the same command skips what is done.
+  Use `--fresh` to start over.
+- **Cached:** responses are cached in `.cache/llm/`, keyed by model, prompt and run, so a resumed
+  or repeated run never re-sends a request it has already paid for. The three runs use separate
+  cache keys, so they are three real samples.
+- **Costs** in the report are paid-tier equivalents. On the free tier nothing is billed, but
+  Google may use free-tier prompts to improve its products. Here the prompts contain only
+  aggregated public data.
+- Gemini 3.5 Flash-Lite ignores `temperature`, so runs differ only through the model's own
+  sampling.
 
 **Databricks Free Edition:** see [databricks/README.md](databricks/README.md).
 

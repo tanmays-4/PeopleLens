@@ -23,7 +23,7 @@ import numpy as np
 from peoplelens import config
 from peoplelens.agent import gold_db
 from peoplelens.agent.graph import Agent
-from peoplelens.agent.llm import LLM, from_env, parse_json
+from peoplelens.agent.llm import LLM, QuotaExhausted, from_env, parse_json
 from peoplelens.agent.sql_guard import UnsafeSQL
 from peoplelens.agent.tools import Toolbox
 from peoplelens.agent.verifier import numbers_in_text, verify
@@ -242,44 +242,92 @@ def make_system(name: str, llm: LLM):
 
 
 # ---------------------------------------------------------------- running and metrics
-def run_system(name: str, llm: LLM, questions: list[dict], truth: dict, run: int) -> list[dict]:
+def run_file(split: str, system: str) -> Path:
+    return RUNS_DIR / f"{split}_{system}.jsonl"
+
+
+def load_done(path: Path, llm_name: str) -> list[dict]:
+    """Records already saved for this split and system (for resuming)."""
+    if not path.exists():
+        return []
+    recs = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    other = {r.get("llm") for r in recs} - {llm_name}
+    if other:
+        raise SystemExit(
+            f"{path} holds answers from {other}, not {llm_name}. "
+            "Use --fresh to start over with this model."
+        )
+    return recs
+
+
+def run_system(
+    name: str,
+    llm: LLM,
+    questions: list[dict],
+    truth: dict,
+    run: int,
+    split: str,
+    out: Path,
+    done: set[tuple[str, int]],
+) -> list[dict]:
+    """Answer every question not yet done for this run, appending each record at once.
+
+    QuotaExhausted propagates (nothing is recorded for that question), so the same command
+    resumes later. Any other exception is recorded as a failed answer.
+    """
+    todo = [q for q in questions if (q["id"], run) not in done]
+    if not todo:
+        return []
+    llm.namespace = f"{split}/{name}/run{run}"  # separate cache per run, reused on resume
     system = make_system(name, llm)
     records = []
-    for q in questions:
-        before = (llm.usage.input_tokens, llm.usage.output_tokens, llm.usage.cost_usd)
+    for q in todo:
+        u = llm.usage
+        before = (
+            u.input_tokens,
+            u.output_tokens,
+            u.cost_usd,
+            u.wall_seconds,
+            u.seconds,
+            u.fresh_calls,
+        )
         t0 = time.time()
         try:
             ans = system(q["question"])
+        except QuotaExhausted:
+            raise
         except Exception as e:  # a crash is a failed answer, recorded as such
             ans = {"status": "error", "answer": "", "error": str(e), "tool_results": []}
-        seconds = time.time() - t0
+        # Latency = time outside the LLM + original provider time (no limiter waits, and a
+        # cached answer keeps the latency it had when it was first generated).
+        wall = time.time() - t0
+        seconds = wall - (u.wall_seconds - before[3]) + (u.seconds - before[4])
         correct, reason = score(q, ans, truth.get(q["id"], {}))
-        cost = (
-            None
-            if llm.usage.cost_usd is None or before[2] is None
-            else (llm.usage.cost_usd - before[2])
-        )
-        records.append(
-            {
-                "id": q["id"],
-                "category": q["category"],
-                "system": name,
-                "run": run,
-                "question": q["question"],
-                "status": ans.get("status"),
-                "answer": ans.get("answer", ""),
-                "numbers": ans.get("numbers", []),
-                "correct": correct,
-                "reason": reason,
-                "traceable": traceable_share(ans, q["question"]),
-                "seconds": round(seconds, 2),
-                "cost_usd": cost,
-                "input_tokens": llm.usage.input_tokens - before[0],
-                "output_tokens": llm.usage.output_tokens - before[1],
-                "trace": ans.get("trace") or ans.get("sql"),
-                "error": ans.get("error"),
-            }
-        )
+        cost = None if u.cost_usd is None or before[2] is None else u.cost_usd - before[2]
+        rec = {
+            "id": q["id"],
+            "category": q["category"],
+            "system": name,
+            "run": run,
+            "llm": llm.name,
+            "question": q["question"],
+            "status": ans.get("status"),
+            "answer": ans.get("answer", ""),
+            "numbers": ans.get("numbers", []),
+            "correct": correct,
+            "reason": reason,
+            "traceable": traceable_share(ans, q["question"]),
+            "seconds": round(seconds, 2),
+            "cost_usd": cost,
+            "input_tokens": u.input_tokens - before[0],
+            "output_tokens": u.output_tokens - before[1],
+            "requests_sent": u.fresh_calls - before[5],
+            "trace": ans.get("trace") or ans.get("sql"),
+            "error": ans.get("error"),
+        }
+        with out.open("a") as f:
+            f.write(json.dumps(rec, default=str) + "\n")
+        records.append(rec)
         print(f"  {name} run{run} {q['id']}: {reason}")
     return records
 
@@ -381,23 +429,45 @@ def main() -> None:
     ap.add_argument("--split", default="test")
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--systems", default="no_tools,text_to_sql,agent")
+    ap.add_argument(
+        "--fresh",
+        action="store_true",
+        help="discard saved answers for this split (the response cache is kept)",
+    )
     args = ap.parse_args()
     llm = from_env()
     if llm is None:
-        raise SystemExit("No LLM configured. Set LLM_PROVIDER, LLM_MODEL and a key in .env.")
+        raise SystemExit("No LLM configured. Set LLM_PROVIDER and LLM_API_KEY in .env.")
+    systems = args.systems.split(",")
     questions = load_questions(args.split)
     truth = ground_truth(questions)
     RUNS_DIR.mkdir(parents=True, exist_ok=True)
-    all_records: dict[str, list[dict]] = {}
-    for name in args.systems.split(","):
-        recs = []
-        for run in range(1, args.runs + 1):
-            recs += run_system(name, llm, questions, truth, run)
-        all_records[name] = recs
-        (RUNS_DIR / f"{args.split}_{name}.jsonl").write_text(
-            "".join(json.dumps(r, default=str) + "\n" for r in recs)
+    if args.fresh:
+        for name in systems:
+            run_file(args.split, name).unlink(missing_ok=True)
+    records = {n: load_done(run_file(args.split, n), llm.name) for n in systems}
+    try:
+        for run in range(1, args.runs + 1):  # finish run 1 for every system first
+            for name in systems:
+                done = {(r["id"], r["run"]) for r in records[name]}
+                records[name] += run_system(
+                    name, llm, questions, truth, run, args.split, run_file(args.split, name), done
+                )
+    except QuotaExhausted as e:
+        total = len(questions) * args.runs * len(systems)
+        have = sum(len(v) for v in records.values())
+        print(
+            f"\nStopped: {e}\nSaved {have} of {total} answers. Run the same command again "
+            "to resume; nothing already answered will be re-sent."
         )
-    summary = {name: summarise(recs) for name, recs in all_records.items()}
+        raise SystemExit(2) from None
+    finally:
+        u = llm.usage
+        print(
+            f"requests sent: {u.fresh_calls}, cache hits: {u.cache_hits}, "
+            f"waited for rate limits: {u.waited_seconds:.0f}s"
+        )
+    summary = {name: summarise(recs) for name, recs in records.items()}
     update_results(
         f"agent_eval_{args.split}",
         {
@@ -406,12 +476,13 @@ def main() -> None:
             "n_questions": len(questions),
             "systems": summary,
             "scoring": "deterministic (no LLM judge)",
+            "cost_note": "cost_usd is the paid-tier equivalent; on the free tier nothing is billed",
         },
     )
     if args.split == "test":
-        error_analysis(all_records, config.REPORTS_DIR / "error_analysis.md")
-        if "agent" in all_records:
-            hand_check_sheet(all_records["agent"], EVAL_DIR / "hand_check.csv")
+        error_analysis(records, config.REPORTS_DIR / "error_analysis.md")
+        if "agent" in records:
+            hand_check_sheet(records["agent"], EVAL_DIR / "hand_check.csv")
     print(json.dumps(summary, indent=2, default=str))
 
 
